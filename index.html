@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中華郵政考試｜郵政三法全條文＆金融科技知識・歷屆考古題線上測驗系統</title>
+  <style>
+    :root {
+      --postal: #006B43;
+      --postal-dark: #004D30;
+      --postal-light: #F0F7F4;
+      --postal-border: #C5E0D4;
+      --gold: #D97706;
+      --gold-light: #FEF3C7;
+      --bg: #F0F7F4;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 77, 48, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Nav */
+    header {
+      background: linear-gradient(135deg, var(--postal) 0%, var(--postal-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #fff; color: var(--postal);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+    .brand p { font-size: 12px; color: #D1FAE5; }
+
+    .nav-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 5px; border-radius: 12px;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: #ECFDF5;
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .nav-btn.active { background: #fff; color: var(--postal); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--postal-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 17px; font-weight: 700; color: var(--postal-dark); margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 15px; border-radius: 10px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit;
+    }
+    .btn-primary { background: var(--postal); color: #fff; }
+    .btn-primary:hover { background: var(--postal-dark); }
+    .btn-outline { background: #fff; color: var(--postal); border-color: var(--postal-border); }
+    .btn-outline:hover { background: var(--postal-light); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #B45309; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #D1D5DB;
+      border-radius: 10px; font-size: 14px; font-family: inherit;
+      background: #FAFAFA; color: var(--text); transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--postal); background: #fff;
+      box-shadow: 0 0 0 3px rgba(0, 107, 67, 0.12);
+    }
+
+    .flex-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .space-between { justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .nav-tabs { justify-content: center; }
+    }
+
+    /* Sub-tabs for Laws */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tab {
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--postal-border);
+      background: #fff; color: var(--postal-dark); font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .sub-tab.active { background: var(--postal); color: #fff; border-color: var(--postal); }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .badge-green { background: var(--postal-light); color: var(--postal-dark); border: 1px solid var(--postal-border); }
+    .badge-gold { background: var(--gold-light); color: #92400E; }
+    .badge-gray { background: #F3F4F6; color: #4B5563; }
+
+    /* Law Articles */
+    .chapter-header {
+      background: var(--postal-light); color: var(--postal-dark);
+      padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      margin: 18px 0 10px; border-left: 4px solid var(--postal);
+    }
+    .article-card {
+      background: #fff; border: 1px solid #E5E7EB; border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 10px; transition: 0.2s;
+    }
+    .article-card.highlight-jump {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+      background: #FFFBEB;
+    }
+    .article-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .article-num { font-weight: 700; color: var(--postal); font-size: 15px; }
+    .article-text { font-size: 14.5px; white-space: pre-line; color: #1F2937; }
+    mark { background: #FDE047; color: #111; padding: 0 2px; border-radius: 3px; }
+
+    /* Cloze Masking */
+    .cloze {
+      background: var(--postal); color: transparent; border-radius: 5px;
+      padding: 0 6px; cursor: pointer; user-select: none; transition: 0.2s;
+      border-bottom: 2px dashed var(--gold); display: inline-block; margin: 0 1px;
+    }
+    .cloze:hover { opacity: 0.85; }
+    .cloze.revealed {
+      background: var(--gold-light); color: #92400E; font-weight: 700;
+      border-bottom-color: var(--gold);
+    }
+
+    /* FinTech Accordion */
+    .ft-card {
+      background: #fff; border: 1px solid var(--postal-border); border-radius: 12px;
+      margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .ft-header {
+      padding: 14px 18px; background: #fff; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: 700; color: var(--postal-dark); font-size: 15px;
+    }
+    .ft-header:hover { background: var(--postal-light); }
+    .ft-body { padding: 0 18px 16px; border-top: 1px solid #F3F4F6; display: none; }
+    .ft-card.open .ft-body { display: block; padding-top: 14px; }
+    .ft-item { margin-bottom: 10px; }
+    .ft-item h4 { font-size: 14px; color: var(--postal); margin-bottom: 3px; }
+    .ft-item p { font-size: 13.5px; color: #374151; }
+
+    /* Quiz System */
+    .quiz-option {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 11px;
+      border: 1.5px solid #E5E7EB; background: #FAFAFA; font-size: 14px;
+      cursor: pointer; transition: 0.15s; margin-bottom: 8px; display: flex; gap: 10px;
+      font-family: inherit; color: var(--text);
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--postal); background: var(--postal-light); }
+    .quiz-option.selected { border-color: var(--postal); background: var(--postal-light); font-weight: 600; }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-bg); color: #065F46; font-weight: 700; }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991B1B; }
+
+    .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .q-dot {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid #D1D5DB;
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .q-dot.answered { background: var(--postal); color: #fff; border-color: var(--postal); }
+    .q-dot.current { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .q-dot.dot-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .q-dot.dot-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* Progress Bar */
+    .progress-wrap { background: #E5E7EB; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 6px; }
+    .progress-bar { background: var(--postal); height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* KPI */
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--postal); margin-top: 4px; }
+    .kpi-val.gold { color: var(--gold); }
+
+    /* Toast & Modal */
+    #toast-box {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      background: var(--postal-dark); color: #fff; padding: 10px 16px;
+      border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); animation: fadeIn 0.2s;
+    }
+    .toast.error { background: var(--danger); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
+      padding: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center; padding: 16px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--postal-border); background: #fff;
+    }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 10px; border: 1px solid var(--postal-border); background: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .toggle-pill.active { background: var(--gold-light); border-color: var(--gold); color: #92400E; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">郵</div>
+      <div>
+        <h1>中華郵政考試｜郵政三法全條文＆金融科技知識</h1>
+        <p>歷屆考古題線上測驗系統・支援 GitHub Pages 單檔離線使用</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="main-nav">
+      <button class="nav-btn active" onclick="switchTab('laws')">📖 郵政三法全條文</button>
+      <button class="nav-btn" onclick="switchTab('fintech')">💡 金融科技知識</button>
+      <button class="nav-btn" onclick="switchTab('quiz')">📝 歷屆考古題測驗</button>
+      <button class="nav-btn" onclick="switchTab('dashboard')">📊 錯題本與題庫</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 頁籤一：郵政三法全條文 ==================== -->
+  <section id="tab-laws" class="tab-panel active">
+    <div class="card">
+      <div class="sub-tabs" id="law-sub-tabs">
+        <button class="sub-tab active" onclick="selectLaw('postal')">《郵政法》(全49條)</button>
+        <button class="sub-tab" onclick="selectLaw('savings')">《郵政儲金匯兌法》(全31條)</button>
+        <button class="sub-tab" onclick="selectLaw('insurance')">《簡易人壽保險法》(全43條)</button>
+      </div>
+      <div class="flex-row space-between" style="margin-bottom: 12px;">
+        <div id="law-meta" class="muted"></div>
+        <a id="law-official-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 全國法規資料庫</a>
+      </div>
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <input type="text" id="law-search" placeholder="🔍 搜尋條文關鍵字（例：五百公克、三年、十五歲、免稅）..." oninput="renderLaws()" />
+        </div>
+        <div class="flex-row">
+          <select id="law-jump" onchange="jumpToArticle(this.value)" style="flex:1; min-width: 140px;">
+            <option value="">快速跳轉至條號...</option>
+          </select>
+          <label class="toggle-pill" id="cloze-toggle-btn" onclick="toggleClozeMode()">
+            <span>🙈</span><span>重點記憶遮蔽</span>
+          </label>
+          <label class="toggle-pill" id="bm-filter-btn" onclick="toggleBookmarkFilter()">
+            <span>⭐</span><span>只看書籤</span>
+          </label>
+        </div>
+      </div>
+      <div id="cloze-hint" class="muted" style="display:none; color:#92400E; background:#FFFBEB; padding:8px 12px; border-radius:8px; border:1px solid #FDE68A;">
+        💡 <strong>記憶遮蔽模式已開啟：</strong>關鍵數字、期限、金額與主管機關已自動遮蔽，點擊綠色方塊即可揭曉答案！
+      </div>
+    </div>
+    <div id="law-content"></div>
+  </section>
+
+  <!-- ==================== 頁籤二：金融科技知識重點筆記 ==================== -->
+  <section id="tab-fintech" class="tab-panel">
+    <div class="card">
+      <div class="flex-row space-between" style="margin-bottom: 12px;">
+        <div>
+          <div class="card-title">💡 金融科技知識高頻考點總整理</div>
+          <p class="muted">對應台灣金融研訓院《金融科技力》與中華郵政歷屆命題核心，點擊標題展開／摺疊。</p>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-outline btn-sm" onclick="toggleAllFintech(true)">全部展開</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleAllFintech(false)">全部摺疊</button>
+        </div>
+      </div>
+      <input type="text" id="ft-search" placeholder="🔍 搜尋金融科技關鍵字（例：Open Banking、監理沙盒、5V、零信任、純網銀）..." oninput="renderFintech()" />
+    </div>
+    <div id="fintech-content"></div>
+  </section>
+
+  <!-- ==================== 頁籤三：歷屆考古題線上測驗 ==================== -->
+  <section id="tab-quiz" class="tab-panel">
+    <!-- 測驗設定面板 -->
+    <div id="quiz-setup" class="card">
+      <div class="card-title">📝 歷屆考古題線上測驗設定</div>
+      <p class="muted" style="margin-bottom: 16px;">內建 44 題中華郵政 110~114 年高頻單選真題（含自訂題庫），答錯自動收錄至錯題本。</p>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div>
+          <label class="muted" style="display:block; margin-bottom:4px; font-weight:600;">測驗科目</label>
+          <select id="quiz-subject">
+            <option value="ALL">全部綜合（郵政三法＋金融科技）</option>
+            <option value="郵政法">郵政法</option>
+            <option value="郵政儲金匯兌法">郵政儲金匯兌法</option>
+            <option value="簡易人壽保險法">簡易人壽保險法</option>
+            <option value="金融科技知識">金融科技知識</option>
+            <option value="WRONG">僅測驗錯題本</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted" style="display:block; margin-bottom:4px; font-weight:600;">測驗模式</label>
+          <select id="quiz-mode" onchange="toggleExamOptions()">
+            <option value="practice">即時練習模式（作答後立刻顯示解析與法條）</option>
+            <option value="exam">模擬考試模式（倒數計時、題號格、交卷統一計分）</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div id="exam-count-wrap">
+          <label class="muted" style="display:block; margin-bottom:4px; font-weight:600;">出題數目</label>
+          <select id="quiz-count">
+            <option value="10">10 題（快速練習）</option>
+            <option value="20" selected>20 題（標準測驗）</option>
+            <option value="40">40 題（完整模擬）</option>
+            <option value="ALL">該科全部題目</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:14px; padding-bottom:6px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" id="quiz-shuffle-q" checked /> 隨機打亂題目順序
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" id="quiz-shuffle-opt" checked /> 隨機打亂選項
+          </label>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding:12px; font-size:15px;" onclick="startQuiz()">🚀 開始測驗</button>
+    </div>
+
+    <!-- 測驗進行中區塊 -->
+    <div id="quiz-active" style="display:none;">
+      <div class="card">
+        <div class="flex-row space-between">
+          <div>
+            <span class="badge badge-green" id="quiz-mode-badge">即時練習</span>
+            <span class="muted" id="quiz-progress-text" style="margin-left:8px; font-weight:600;">第 1 / 20 題</span>
+          </div>
+          <div class="flex-row">
+            <span id="quiz-timer" class="badge badge-gold" style="font-size:14px; display:none;">⏱️ 30:00</span>
+            <button class="btn btn-outline btn-sm" onclick="exitQuiz()">離開測驗</button>
+          </div>
+        </div>
+        <div id="quiz-nav-grid" class="nav-grid"></div>
+      </div>
+
+      <div id="quiz-question-card" class="card"></div>
+
+      <div class="flex-row space-between" style="margin-top:12px;">
+        <button class="btn btn-outline" id="btn-prev-q" onclick="moveQuiz(-1)">⬅️ 上一題</button>
+        <div class="flex-row">
+          <button class="btn btn-gold" id="btn-submit-exam" style="display:none;" onclick="submitExam()">📝 交卷計分</button>
+          <button class="btn btn-primary" id="btn-next-q" onclick="moveQuiz(1)">下一題 ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模擬考成績報告 -->
+    <div id="quiz-result" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== 頁籤四：錯題本、成績儀表板＆JSON題庫擴充 ==================== -->
+  <section id="tab-dashboard" class="tab-panel">
+    <!-- KPI 卡片 -->
+    <div class="grid-4" style="margin-bottom: 16px;">
+      <div class="card" style="margin-bottom:0;">
+        <div class="muted">總作答題數</div>
+        <div class="kpi-val" id="kpi-total">0</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="muted">總正確率</div>
+        <div class="kpi-val" id="kpi-acc">--%</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="muted">目前錯題本題數</div>
+        <div class="kpi-val gold" id="kpi-wrong">0</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="muted">法條書籤數量</div>
+        <div class="kpi-val" id="kpi-bm">0</div>
+      </div>
+    </div>
+
+    <!-- 各科正確率 & 最近紀錄 -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="flex-row space-between" style="margin-bottom: 12px;">
+          <div class="card-title" style="margin:0;">📈 各科正確率統計</div>
+          <button class="btn btn-danger btn-sm" onclick="openResetModal()">🗑️ 重設紀錄</button>
+        </div>
+        <div id="subject-stats"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🕒 最近測驗紀錄</div>
+        <div id="recent-history" class="muted">尚無模擬考紀錄</div>
+      </div>
+    </div>
+
+    <!-- 錯題本列表 -->
+    <div class="card">
+      <div class="flex-row space-between" style="margin-bottom: 12px;">
+        <div>
+          <div class="card-title" style="margin:0;">❌ 錯題本（自動收錄答錯題目）</div>
+          <p class="muted">檢視錯誤選項與詳解，學會後可標記移除。</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="retryAllWrong()">⚡ 一鍵重測所有錯題</button>
+      </div>
+      <div id="wrong-list"></div>
+    </div>
+
+    <!-- 題庫擴充 & JSON 備份 -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">➕ 新增自訂考古題</div>
+        <form onsubmit="addCustomQuestion(event)" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+          <div class="grid-2">
+            <select id="cq-subject">
+              <option value="郵政法">郵政法</option>
+              <option value="郵政儲金匯兌法">郵政儲金匯兌法</option>
+              <option value="簡易人壽保險法">簡易人壽保險法</option>
+              <option value="金融科技知識">金融科技知識</option>
+            </select>
+            <input type="text" id="cq-year" placeholder="年度（例：114年）" value="自訂題" required />
+          </div>
+          <textarea id="cq-q" rows="2" placeholder="請輸入題幹..." required></textarea>
+          <input type="text" id="cq-opt0" placeholder="選項 (A)" required />
+          <input type="text" id="cq-opt1" placeholder="選項 (B)" required />
+          <input type="text" id="cq-opt2" placeholder="選項 (C)" required />
+          <input type="text" id="cq-opt3" placeholder="選項 (D)" required />
+          <div class="grid-2">
+            <select id="cq-ans">
+              <option value="0">正解：(A)</option>
+              <option value="1">正解：(B)</option>
+              <option value="2">正解：(C)</option>
+              <option value="3">正解：(D)</option>
+            </select>
+            <input type="text" id="cq-ref" placeholder="對應法條（選填，例：郵政法第6條）" />
+          </div>
+          <textarea id="cq-exp" rows="2" placeholder="請輸入詳細解析..." required></textarea>
+          <button type="submit" class="btn btn-primary">儲存至本機題庫</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📦 JSON 題庫擴充與備份</div>
+        <p class="muted" style="margin-bottom: 12px;">方便您在 GitHub 專案中維護題庫，或跨裝置轉移學習進度與自訂題目。</p>
+        <div class="flex-row" style="margin-bottom: 14px;">
+          <button class="btn btn-primary" onclick="exportJSON()">⬇️ 匯出 JSON（含自訂題與紀錄）</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            ⬆️ 匯入 JSON 檔案
+            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </label>
+        </div>
+        <div style="background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:12px; font-size:12px; font-family:monospace; overflow-x:auto;">
+          <div style="font-family:sans-serif; font-weight:700; margin-bottom:4px; color:var(--postal-dark);">JSON 匯入格式範例：</div>
+<pre>{
+  "customQuestions": [
+    {
+      "id": "custom-1",
+      "year": "114年",
+      "subject": "郵政法",
+      "question": "題目內容...",
+      "options": ["選項A", "選項B", "選項C", "選項D"],
+      "answer": 0,
+      "explanation": "解析說明...",
+      "lawRef": "postal:6"
+    }
+  ]
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  中華郵政考試｜郵政三法全條文＆金融科技知識・歷屆考古題線上測驗系統 ｜ 純原生離線單檔，祝您金榜題名！
+</footer>
+
+<!-- 確認 Modal -->
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <div class="card-title">⚠️ 確認重設學習紀錄</div>
+    <p class="muted" style="margin:10px 0 18px;">確定要清除所有答題統計、錯題本與測驗紀錄嗎？此操作無法復原（自訂題庫與法條書籤將保留）。</p>
+    <div class="flex-row" style="justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeResetModal()">取消</button>
+      <button class="btn btn-danger" onclick="confirmReset()">確定清除</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-box"></div>
+
+<script>
+/* ============================================================================
+   1. 郵政三法全條文資料庫（完整收錄無省略）
+   ============================================================================ */
+const LAWS_DATA = {
+  postal: {
+    name: '郵政法',
+    updated: '民國 112 年 6 月 28 日修正公布（全 49 條，含第 35-1、35-2 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0050001',
+    articles: [
+      { num: '1', ch: '第一章 總則', text: '為健全郵政發展，提供普及、公平、合理之郵政服務，增進公共利益，特制定本法；本法未規定者，依其他法律之規定。' },
+      { num: '2', ch: '第一章 總則', text: '本法主管機關為交通部。' },
+      { num: '3', ch: '第一章 總則', text: '交通部為提供郵政服務，設國營中華郵政股份有限公司（以下簡稱中華郵政公司）；除本法另有規定者外，其設置另以法律定之。' },
+      { num: '4', ch: '第一章 總則', text: '本法用詞，定義如下：\n一、郵件：指客戶以信函、明信片、郵簡、印刷物、盲人文件、新聞紙、雜誌、小包、包裹或以電子處理或其他方式，經中華郵政公司遞送之文件或物品。\n二、基礎郵資：指經主管機關核定實施之國內信函第一級距重量資費。\n三、郵局：指中華郵政公司為辦理各項業務，設於各地之營業處所。\n四、郵政服務人員：指服務於中華郵政公司之人員。\n五、郵政資產：指中華郵政公司經營業務所使用之動產、不動產及其他權利。\n六、郵政公用物：指專供中華郵政公司使用之建築物、土地、機具、車、船、航空器及其他相關運輸工具。\n七、郵票：指中華郵政公司發行，具有交付郵資證明之票證。\n八、郵政認知證：指中華郵政公司發給，用以證明持證本人之證件。\n九、國際回信郵票券：指萬國郵政聯盟各會員國間相互約定，發售及兌換回信郵票之有價證券。\n十、其他表示郵資已付符誌：指含有郵票符誌之明信片、特製郵簡，或以郵資機或郵政規章所許可之印字機或其他方法印刷或加蓋以表示郵資已付之符誌。' },
+      { num: '5', ch: '第一章 總則', text: '中華郵政公司，得經營下列業務：\n一、遞送郵件。\n二、儲金。\n三、匯兌。\n四、簡易人壽保險。\n五、集郵及其相關商品。\n六、郵政資產之營運。\n七、經交通部核定，得接受委託辦理其他業務及投資或經營第一款至第六款相關業務。' },
+      { num: '5-1', ch: '第一章 總則', text: '為保障國民基本通信權益，主管機關應確保提供國內函件、包裹之普及服務。\n前項普及服務標準，由主管機關定之。' },
+      { num: '6', ch: '第一章 總則', text: '除中華郵政公司及受其委託者外，無論何人，不得以遞送下列文件為營業。但國內、外互寄之跨境文件，不在此限：\n一、明信片。\n二、郵簡。\n三、信函：\n  (一) 各級政府機關（構）、公立學校、公法人、公營事業機構或軍事單位所交寄。\n  (二) 前目以外之人所交寄，且單件重量五百公克以下或單件資費不逾十三倍基礎郵資。\n運送業者，除附送與貨物有關之通知外，不得為前項文件之遞送。' },
+      { num: '6-1', ch: '第一章 總則', text: '依前條規定，中華郵政公司不得拒絕遞送之文件，其收費標準，應以基礎郵資為基準。\n主管機關為促進郵政事業健全發展，得向遞送前條第一項以外文件之業者，收取一定比率之普及服務基金。' },
+      { num: '7', ch: '第一章 總則', text: '除中華郵政公司或經其同意者外，任何人不得使用與郵政、郵局（含中文及外文）相同之文字、圖形、記號或其聯合式，表彰其營業名稱、服務或產品。' },
+      { num: '8', ch: '第一章 總則', text: '郵件、郵政資產、郵政款項及郵政公用物，非依法律，不得作為檢查、徵收或扣押之標的。' },
+      { num: '9', ch: '第一章 總則', text: '中華郵政公司經營之遞送郵件業務及供該項業務使用之郵政公用物、業務單據，免納一切稅捐。\n郵件在航運發生海難時，不分擔共同海損。' },
+      { num: '10', ch: '第一章 總則', text: '中華郵政公司或其服務人員，不得開拆他人之郵件。但有事實足認內裝之物為郵政禁寄物品、不適用優惠資費或違反郵政法規，經寄件人或收件人同意開拆者，不在此限。\n郵件經依前項但書規定開拆查驗後，應予重行封裝，由查驗人員簽署，並通知寄件人或收件人。' },
+      { num: '11', ch: '第一章 總則', text: '中華郵政公司或其服務人員因職務知悉他人秘密者，有保守秘密之義務；其服務人員離職者，亦同。' },
+      { num: '12', ch: '第一章 總則', text: '無行為能力人或限制行為能力人，關於郵政事務對中華郵政公司所為之行為，視為有行為能力人之行為。' },
+      { num: '13', ch: '第一章 總則', text: '關於各類郵件或其事務，國際郵政公約或協定有規定者，依其規定。但其規定與本法牴觸者，除國際郵件事務外，適用本法之規定。' },
+      { num: '14', ch: '第二章 郵費及郵票', text: '中華郵政公司遞送第六條第一項文件之資費，由中華郵政公司擬訂，報請主管機關核定後實施。\n前項以外郵件之資費，由中華郵政公司自行訂定。' },
+      { num: '15', ch: '第二章 郵費及郵票', text: '除中華郵政公司外，任何人不得發行、製作與郵票類似，且具有交付郵資證明之票證。' },
+      { num: '16', ch: '第二章 郵費及郵票', text: '郵費之交付，以郵票或其他表示郵資已付之符誌證明之。\n郵票、含有郵票符誌之明信片或特製郵簡，由中華郵政公司擬訂式樣、圖案及價格，報請主管機關層轉行政院核定後發行。' },
+      { num: '17', ch: '第二章 郵費及郵票', text: '中華郵政公司於報請主管機關核定後，得將其發行之郵票廢止之。但應於一個月前公告，並停止該郵票售賣。\n持有前項廢止之郵票者，自廢止之日起六個月內，得向中華郵政公司換取新票。' },
+      { num: '18', ch: '第二章 郵費及郵票', text: '污損之郵票，失其效用。明信片及特製郵簡上表示郵資已付之符誌，亦同。' },
+      { num: '19', ch: '第三章 郵件遞送及管理', text: '中華郵政公司非依法令，不得拒絕郵件之接受及遞送。但禁寄物品或郵件規格不符中華郵政公司公告者，不在此限。' },
+      { num: '20', ch: '第三章 郵件遞送及管理', text: '中華郵政公司因不可抗力或事變，致遞送郵件發生困難時，得暫停或限制郵件之收寄或遞送，並公告之。' },
+      { num: '21', ch: '第三章 郵件遞送及管理', text: '中華郵政公司得於道路、住宅、商場、工廠、機關、學校、公私團體及其他公眾出入處所，設置收受郵件專用器具，以收取郵件，並應得其所有權人或管理人之同意。' },
+      { num: '22', ch: '第三章 郵件遞送及管理', text: '各類郵件，應按其表面所書收件人之地址投遞之。但依第二十四條或依第四十八條所定規則有關改投、改寄或不按址投遞之規定者，不在此限。\n郵件無法投遞，應退還寄件人。無法退還，由中華郵政公司招領揭示之。經過相當時期，無人領取時，得由中華郵政公司處分之。' },
+      { num: '23', ch: '第三章 郵件遞送及管理', text: '各類郵件之收件人有二人以上者，得向其中任何一人投遞之。\n前項郵件在未投遞前，收件人間發生爭議，向中華郵政公司聲明，對於其郵件之收受已提起訴訟時，應依確定之判決或訴訟結果投遞之。' },
+      { num: '24', ch: '第三章 郵件遞送及管理', text: '收件地址係地面層以外樓層之郵件，依下列方式投遞：\n一、地面層設有管理服務人員或郵件收發處者，各類郵件得交管理服務人員或郵件收發處收領。\n二、無法依前款規定投遞、地面層未設有管理服務人員或郵件收發處而僅設置受信設備、對講機或電鈴者，平常郵件投入受信設備，掛號郵件及包裹，請收件人至地面層領取或補設受信設備。\n掛號郵件及包裹，經依前項規定投遞而無法投交者，得通知收件人至指定郵局領取。' },
+      { num: '25', ch: '第三章 郵件遞送及管理', text: '中華郵政公司為確認收件人之真偽，得請其出示必要之證明。' },
+      { num: '26', ch: '第三章 郵件遞送及管理', text: '凡以運送為業之鐵路、長途汽車、船舶、航空器，均有輔助載運郵件及其處理人員之責。\n前項載運費用，得商訂之。' },
+      { num: '27', ch: '第三章 郵件遞送及管理', text: '郵政服務人員為遞送郵件或郵政公用物，經過道路、橋樑、海關、渡口等交通線路時，有優先通行權。' },
+      { num: '28', ch: '第三章 郵件遞送及管理', text: '主管機關得派員或會同警察機關派員，並得通知中華郵政公司派員，攜帶證明文件，進入違反本法之場所實施檢查，並要求提供相關資料，該場所之所有人、負責人、居住人、看守人、使用人或可為其代表之人，不得規避、妨礙或拒絕。' },
+      { num: '29', ch: '第四章 郵件補償', text: '郵件有下列情形之一時，寄件人得向中華郵政公司請求補償：\n一、包裹郵件、快捷郵件、報值郵件、保價郵件全部或一部遺失、被竊或毀損時。\n二、其他各類掛號郵件全部遺失或被竊時。' },
+      { num: '30', ch: '第四章 郵件補償', text: '前條郵件，有下列情事之一者，不得請求補償：\n一、因郵件之性質或瑕疵致損失者。\n二、因天災事變或其他不可抗力之情事致損失者。但保價郵件，以因戰事致有損失為限，不負補償責任。\n三、在外國境內損失，依該國之法規，不負補償責任者。\n四、郵件係禁寄物品或其他依法規不得遞送之物品者。\n五、因郵件未妥為封裝，經告知仍未改善致損失者。\n六、收件人無異議接受郵件者。' },
+      { num: '31', ch: '第四章 郵件補償', text: '第二十九條所列郵件，如係掛號信函、掛號印刷物、掛號新聞紙、掛號雜誌、掛號小包、包裹、快捷郵件、報值郵件或保價郵件，其補償金額，由中華郵政公司定之。\n前項補償金額，不得低於主管機關所定之最低標準。' },
+      { num: '32', ch: '第四章 郵件補償', text: '郵件遞交收件人或退還寄件人時，如封面無破裂痕跡，重量亦未減少者，不得以毀損論。重量雖減少，其原因由於該物件之性質者，亦同。\n郵件遞交收件人或退還寄件人時，如已逾遞送期間，中華郵政公司得退還全部或一部郵資。' },
+      { num: '33', ch: '第四章 郵件補償', text: '中華郵政公司於履行補償後，發現原寄郵件之全部或一部時，應通知受領補償者，得於收到通知之日起三個月內，退還補償金之全部或一部，請求交付該項發現之原寄郵件。' },
+      { num: '34', ch: '第四章 郵件補償', text: '寄件人或收件人之補償請求權，自郵件交寄之日起，逾六個月不行使而消滅。\n寄件人或收件人，如於前項期間內曾向中華郵政公司查詢該郵件者，以已經請求補償論。' },
+      { num: '35', ch: '第四章 郵件補償', text: '補償金確定後，應通知受領補償人。補償金請求權，自受領補償人收到通知之日起，逾五年間不行使而消滅。' },
+      { num: '35-1', ch: '第四章 郵件補償', text: '郵件補償之爭議，寄件人或收件人得向中華郵政公司申訴；對申訴結果不服者，得向主管機關申請調處。\n前項調處之申請程序、方式及其他相關事項之辦法，由主管機關定之。' },
+      { num: '35-2', ch: '第四章 郵件補償', text: '中華郵政公司應就郵件遞送之服務品質、消費爭議處理及其他相關事項，定期公告之。' },
+      { num: '36', ch: '第五章 罰則', text: '意圖供行使之用，而偽造、變造郵票或表示郵資已付之符誌者，處六月以上五年以下有期徒刑，得併科新臺幣三萬元以下罰金。\n行使偽造、變造之郵票或表示郵資已付之符誌，或意圖供行使之用而收集或交付於人者，處三年以下有期徒刑，得併科新臺幣三萬元以下罰金。\n意圖供重複行使之用，而於郵票或表示郵資已付之符誌之膠面塗用膠類、油類、漿類或其他化合物者，處一年以下有期徒刑、拘役或新臺幣九千元以下罰金。其行使之者，亦同。\n將已使用之郵票或表示郵資已付之符誌，剪割拼湊，意圖供行使之用者，處拘役或新臺幣九千元以下罰金。\n第一項至第三項之未遂犯罰之。' },
+      { num: '37', ch: '第五章 罰則', text: '郵政服務人員犯前條之罪或刑法第二百零二條或第二百零四條關於郵票之罪者，加重其刑至二分之一。' },
+      { num: '38', ch: '第五章 罰則', text: '無故開拆或隱匿他人之郵件或以其他方法窺視其內容者，處拘役或新臺幣九萬元以下罰金。' },
+      { num: '39', ch: '第五章 罰則', text: '誤收他人之郵件，故意不返還者，處新臺幣二千元以上一萬元以下罰鍰。' },
+      { num: '40', ch: '第五章 罰則', text: '違反第六條第一項規定，以遞送文件為營業者，處新臺幣二十萬元以上一百萬元以下罰鍰，並通知其停止該等行為；未停止者，得按次處罰。\n違反第六條第二項規定，運送業者遞送文件者，處新臺幣十萬元以上五十萬元以下罰鍰，並通知其停止該等行為；未停止者，得按次處罰。' },
+      { num: '41', ch: '第五章 罰則', text: '違反第七條規定，使用與郵政、郵局相同之文字、圖形、記號或其聯合式者，處新臺幣二萬元以上十萬元以下罰鍰，並通知其限期改善；屆期不改善者，得按次處罰。' },
+      { num: '42', ch: '第五章 罰則', text: '違反第十五條規定，發行、製作與郵票類似且具有交付郵資證明之票證者，處新臺幣二萬元以上十萬元以下罰鍰，並得按次處罰。' },
+      { num: '43', ch: '第五章 罰則', text: '違反第二十六條第一項規定，無正當理由拒絕輔助載運郵件及其處理人員者，處新臺幣二萬元以上十萬元以下罰鍰。' },
+      { num: '44', ch: '第五章 罰則', text: '違反第二十八條規定，規避、妨礙或拒絕檢查或提供資料者，處新臺幣二萬元以上十萬元以下罰鍰，並得按次處罰。' },
+      { num: '45', ch: '第五章 罰則', text: '郵政服務人員無正當理由，拒絕接受或遞送郵件，或故意延誤投遞者，處新臺幣二千元以上一萬元以下罰鍰。' },
+      { num: '46', ch: '第五章 罰則', text: '本法所定之罰鍰，由主管機關處罰之。' },
+      { num: '47', ch: '第六章 附則', text: '中華郵政公司為提供郵政服務，得發行郵政禮券；其發行、兌領及其他相關事項之管理辦法，由主管機關定之。' },
+      { num: '48', ch: '第六章 附則', text: '郵件之種類、定義、處理程序、交寄、資費、遞送、投遞、查詢、補償、無著郵件處理及其他相關事項之規則，由主管機關定之。' },
+      { num: '49', ch: '第六章 附則', text: '本法施行日期，由行政院以命令定之。\n本法修正條文，除中華民國一百零七年十一月二日修正之條文，其施行日期由行政院定之外，自公布日施行。' }
+    ]
+  },
+
+  savings: {
+    name: '郵政儲金匯兌法',
+    updated: '民國 103 年 1 月 29 日修正公布（全 31 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0050003',
+    articles: [
+      { num: '1', ch: '第一章 總則', text: '為鼓勵國民儲蓄、促進資本形成，以配合國家政策，並增進民眾便利，保障郵政儲金匯兌安全，特制定本法；本法未規定者，依其他法律之規定。' },
+      { num: '2', ch: '第一章 總則', text: '郵政儲金匯兌事務，由中華郵政股份有限公司（以下簡稱中華郵政公司）辦理，屬交通部主管，業務並受金融監督管理委員會監督；其涉及外匯業務經營者，應經中央銀行許可。' },
+      { num: '3', ch: '第一章 總則', text: '郵政儲金之種類如下：\n一、存簿儲金：指憑郵政儲金簿或依約定方式，隨時存入或提取之儲金。\n二、定期儲金：指有一定時期之限制，存款人憑存單或依約定方式提取之儲金。\n三、劃撥儲金：指存款人得以其帳戶辦理存款、提款、匯款、撥款、轉帳及申請領用劃撥支票，並得接受他人存款之儲金。' },
+      { num: '4', ch: '第一章 總則', text: '郵政匯兌之種類如下：\n一、國內匯兌：指公眾以一定金額委託中華郵政公司支付與國內受款人之業務。\n二、國際匯兌：指公眾以一定金額委託中華郵政公司轉付與國外受款人，及接受通匯國匯入轉付與國內受款人之業務。\n三、郵政禮券：指中華郵政公司發行，並由其依面額對持有人無條件付款之無記名有價證券。' },
+      { num: '5', ch: '第一章 總則', text: '無行為能力人或限制行為能力人，關於郵政儲金及匯兌事務，對中華郵政公司所為之行為，視為有行為能力人之行為。' },
+      { num: '6', ch: '第一章 總則', text: '中華郵政公司為確認取款人之真偽，得請其出示必要之證明。' },
+      { num: '7', ch: '第一章 總則', text: '中華郵政公司經營郵政儲金匯兌業務，其會計帳務應獨立處理之。' },
+      { num: '8', ch: '第一章 總則', text: '中華郵政公司辦理郵政儲金匯兌業務，其新增業務之許可、財務報表之揭露、負責人之定義與其應具備資格條件、郵政資金之運用與管理及其他相關事項之監督管理辦法，由交通部會同金融監督管理委員會定之；其涉及外匯業務者，並應會同中央銀行定之。' },
+      { num: '9', ch: '第一章 總則', text: '中華郵政公司辦理郵政儲金之利率，應以年率為準，並於營業場所揭示。' },
+      { num: '10', ch: '第一章 總則', text: '中華郵政公司辦理郵政儲金匯兌業務，應建立內部控制及稽核制度；其辦法，由交通部會同金融監督管理委員會定之。' },
+      { num: '11', ch: '第一章 總則', text: '中華郵政公司非依法院之裁判或檢察官之書面通知或其他法律之規定，不得接受第三人有關停止帳戶交易活動或給付匯款之請求。\n中華郵政公司及其服務人員對顧客之郵政儲金或匯款等有關資料，除其他法律或金融監督管理委員會另有規定外，應保守秘密。' },
+      { num: '12', ch: '第一章 總則', text: '中華郵政公司辦理郵政儲金匯兌業務違反法令、章程或有礙健全經營之虞時，金融監督管理委員會除得予以糾正、命其限期改善外，得視情節之輕重，為下列處分，並通知交通部：\n一、撤銷法定會議之決議。\n二、停止部分郵政儲金匯兌業務。\n三、命令解除辦理該項業務之負責人或職員之職務或停止其於一定期間內執行職務。\n四、其他必要之處置。' },
+      { num: '13', ch: '第一章 總則', text: '金融監督管理委員會得隨時派員或委託適當機構，攜帶證明文件，檢查中華郵政公司之郵政儲金匯兌業務、財務及其他有關事項，或令中華郵政公司於限期內據實提報財務報告、財產目錄或其他有關資料及報告。' },
+      { num: '14', ch: '第二章 郵政儲金', text: '郵政儲金初次存入時，由存入之郵局，按其種類分別發給郵政儲金簿或單據，作為憑證。' },
+      { num: '15', ch: '第二章 郵政儲金', text: '儲戶提取存款之憑證或印鑑遺失時，應向中華郵政公司辦理掛失止付；在儲戶未辦妥掛失止付前，中華郵政公司已依規定程序並盡善良管理人注意義務給付者，縱係冒領，亦不負責任。' },
+      { num: '16', ch: '第二章 郵政儲金', text: '存簿儲金，每一人或每一團體僅得為一戶。\n存簿儲金，儲戶計息之最高存款限額，由中華郵政公司擬訂，報由交通部會同中央銀行及金融監督管理委員會定之；超過限額之數，不給利息。\n前項限制，於政府機關、自治團體或公益法人，不適用之。' },
+      { num: '17', ch: '第二章 郵政儲金', text: '劃撥儲金，得由中華郵政公司依儲戶之申請，提供透支服務；其透支之最高限額、利率及管理辦法，由交通部會同金融監督管理委員會定之。' },
+      { num: '18', ch: '第二章 郵政儲金', text: '郵政儲金之運用範圍如下：\n一、轉存中央銀行。\n二、轉存中央銀行以外之其他金融機構。\n三、投資公債、公司債、金融債券及短期票券。\n四、投資受益憑證及上市（櫃）股票。\n五、參與金融同業拆款市場。\n六、提供（中長期）資金轉存金融機構辦理政府核准之重大建設及民間投資計畫。\n七、其他經交通部、金融監督管理委員會及中央銀行核准之運用項目。\n前項第三款之投資限額、對象及其他交易之限制及運用管理辦法，由交通部會同金融監督管理委員會及中央銀行定之。\n第一項第四款之限制及運用管理辦法，由交通部會同金融監督管理委員會定之。' },
+      { num: '19', ch: '第二章 郵政儲金', text: '存簿儲金之利息，應免一切稅捐。' },
+      { num: '20', ch: '第二章 郵政儲金', text: '郵政儲金之利率，由中華郵政公司參考市場利率定之，並報請中央銀行備查。' },
+      { num: '21', ch: '第二章 郵政儲金', text: '中華郵政公司辦理郵政儲金，應依中央銀行規定提存存款準備金。' },
+      { num: '22', ch: '第三章 郵政匯兌', text: '郵政匯兌，除電匯外，應以郵政匯票或郵政禮券為憑。' },
+      { num: '23', ch: '第三章 郵政匯兌', text: '郵政匯票受款人之兌領請求權，自發票日起算，三年間不行使，因時效而消滅。' },
+      { num: '24', ch: '第三章 郵政匯兌', text: '郵政匯票逾前條期間未經兌款者，中華郵政公司應通知匯款人領回，不得要求退還匯費。' },
+      { num: '25', ch: '第三章 郵政匯兌', text: '國際匯兌之處理，除依萬國郵政聯盟所定郵政匯兌協定及其施行細則或雙邊郵政匯兌協定辦理外，依本法之規定。' },
+      { num: '26', ch: '第四章 罰則', text: '中華郵政公司有下列情事之一者，處新臺幣三十萬元以上一百五十萬元以下罰鍰：\n一、郵政儲金利率未依第九條規定以年率為準或未於營業場所揭示。\n二、未依第十條規定建立內部控制及稽核制度。\n三、違反第十一條第一項規定，逕為停止帳戶交易活動或給付匯款，或違反同條第二項規定，洩露顧客之郵政儲金或匯款等有關資料。\n四、違反第十八條第一項規定，將郵政儲金運用於規定以外之項目，或違反同條第二項、第三項所定之限制或管理辦法。\n五、未依中央銀行規定提存存款準備金。' },
+      { num: '27', ch: '第四章 罰則', text: '中華郵政公司於金融監督管理委員會依第十三條規定，派員或委託適當機構，檢查業務、財務及其他有關事項，或令中華郵政公司於限期內據實提報財務報告、財產目錄或其他有關資料及報告時，有下列情事之一者，處新臺幣五十萬元以上二百五十萬元以下罰鍰：\n一、規避、妨礙或拒絕檢查。\n二、隱匿或毀損有關業務或財務狀況之帳冊文件。\n三、對檢查人員詢問無正當理由不為答復或答復不實。\n四、逾期提報財務報告、財產目錄或其他有關資料及報告，或提報不實、不全或未於規定期限內繳納查核費用。' },
+      { num: '28', ch: '第四章 罰則', text: '中華郵政公司經依本法規定處罰後，於規定限期內仍不予改正者，得按次處罰。' },
+      { num: '29', ch: '第四章 罰則', text: '本法所定之罰鍰，由金融監督管理委員會處罰之。但第二十六條第五款之罰鍰，由中央銀行處罰之。\n前項金融監督管理委員會及中央銀行所為之處罰，均應通知交通部。' },
+      { num: '30', ch: '第五章 附則', text: '郵政儲金匯兌業務之種類、開戶、存提、匯兌、禮券、收費、掛失及其他相關事項之監督管理辦法，由交通部會同金融監督管理委員會定之。' },
+      { num: '31', ch: '第五章 附則', text: '本法施行日期，由行政院以命令定之。\n本法修正條文，自公布日施行。' }
+    ]
+  },
+
+  insurance: {
+    name: '簡易人壽保險法',
+    updated: '民國 112 年 11 月 29 日修正公布（全 43 條，含第 7-1 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0050004',
+    articles: [
+      { num: '1', ch: '簡易人壽保險法', text: '為提供國民基本經濟保障，健全簡易人壽保險制度，便利全民投保，增進社會福祉，特制定本法。本法未規定者，適用其他法律之規定。' },
+      { num: '2', ch: '簡易人壽保險法', text: '簡易人壽保險由中華郵政股份有限公司（以下簡稱中華郵政公司）經營者，屬交通部主管，業務並受金融監督管理委員會監督。\n其他保險業者經營簡易人壽保險業務，由金融監督管理委員會主管，並適用本法之規定。' },
+      { num: '3', ch: '簡易人壽保險法', text: '中華郵政公司經營之簡易人壽保險（以下簡稱郵政簡易人壽保險），以中華郵政公司為保險人，依法負保險給付責任。' },
+      { num: '4', ch: '簡易人壽保險法', text: '簡易人壽保險包括生存保險、死亡保險及生死合險，並得以附約方式經營健康保險及傷害保險。' },
+      { num: '5', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之最高、最低保險金額及同一被保險人之保險金額總數，由交通部會同金融監督管理委員會定之。\n保險金額超過前項限額時，其超過部分之契約無效，超過部分所繳之保險費，應予無息退還。' },
+      { num: '6', ch: '簡易人壽保險法', text: '簡易人壽保險對於被保險人，免施以健康檢查。' },
+      { num: '7', ch: '簡易人壽保險法', text: '非中華民國國民，不得為被保險人。\n以未滿十五歲之未成年人為被保險人訂立之簡易人壽保險契約（以下簡稱保險契約），除健康保險外，其死亡給付於被保險人滿十五歲之日起發生效力；被保險人滿十五歲前死亡者，保險人得給付喪葬費用。\n前項喪葬費用之保險金額，不得超過遺產及贈與稅法第十七條有關遺產稅喪葬費扣除額之一半。\n前二項規定，於其他法律另有規定者，從其規定。' },
+      { num: '7-1', ch: '簡易人壽保險法', text: '訂立保險契約時，以受監護宣告尚未撤銷者為被保險人，除喪葬費用之給付外，其餘死亡給付部分無效。\n前項喪葬費用之保險金額，不得超過遺產及贈與稅法第十七條有關遺產稅喪葬費扣除額之一半。\n前二項規定，於其他法律另有規定者，從其規定。' },
+      { num: '8', ch: '簡易人壽保險法', text: '保險契約得由本人或第三人訂立之。\n由第三人訂立之保險契約，未經被保險人書面同意，並約定保險金額，其契約無效。\n被保險人依前項所為之同意，得隨時以書面通知保險人及要保人撤銷之。\n被保險人依前項規定行使其撤銷權者，視為要保人終止保險契約。' },
+      { num: '9', ch: '簡易人壽保險法', text: '以他人為被保險人時，須要保人與被保險人有保險利益。' },
+      { num: '10', ch: '簡易人壽保險法', text: '保險人同意承保後，應填發保險單。' },
+      { num: '11', ch: '簡易人壽保險法', text: '保險契約，自填發保險單之日發生效力。但保險人於同意承保前，預收相當於第一期保險費之金額，保險人應負之保險責任，以同意承保時，溯自預收相當於第一期保險費金額時開始。' },
+      { num: '12', ch: '簡易人壽保險法', text: '郵政簡易人壽保險契約之保險費，應依金融監督管理委員會核定之費率計算之。' },
+      { num: '13', ch: '簡易人壽保險法', text: '續期保險費自繳費日起一個月未交付者，保險人應於十日內催告，並自當期繳費日起算三個月為寬限期間，寬限期間屆滿仍未交付保險費時，其保險契約效力停止。\n前項保險契約停止效力後，被保險人發生之保險事故，保險人不負保險責任。' },
+      { num: '14', ch: '簡易人壽保險法', text: '保險契約停止效力後，要保人得於二年以內申請恢復契約效力。\n經保險人同意恢復效力之保險契約，溯自繳清應繳保險費及其利息之日起恢復效力。' },
+      { num: '15', ch: '簡易人壽保險法', text: '訂立保險契約或依前條規定申請恢復保險契約效力時，要保人及被保險人對於保險人之書面詢問，應據實說明。\n要保人或被保險人故意隱匿，或因過失遺漏，或為不實之說明，足以變更或減少保險人對於危險之估計者，保險人得解除保險契約；其危險發生後，亦同。但要保人或被保險人證明危險之發生未基於其說明或未說明之事實時，不在此限。\n前項解除契約權，自保險人知有解除之原因後，經過一個月不行使而消滅；或自保險契約訂立或恢復保險契約效力至保險事故發生日滿二年，即有可以解除之原因，亦不得解除保險契約。' },
+      { num: '16', ch: '簡易人壽保險法', text: '要保人得指定一人或數人為受益人。但以他人為被保險人時，應經被保險人同意。\n未指定受益人時，以被保險人死亡為保險給付事由者，其保險金額作為被保險人之遺產；非以被保險人死亡為保險給付事由者，以被保險人為受益人。但保險金給付前被保險人死亡時，其保險金額或保單價值準備金作為被保險人之遺產。' },
+      { num: '17', ch: '簡易人壽保險法', text: '要保人在訂立保險契約時，對被保險人得指定受益人；於保險契約生效後，亦得變更受益人。但變更受益人時，應經被保險人書面同意。' },
+      { num: '18', ch: '簡易人壽保險法', text: '要保人得隨時向保險人聲明終止保險契約；其終止效力，不溯及既往。' },
+      { num: '19', ch: '簡易人壽保險法', text: '保險契約終止時，如保險費已付足一年以上者，要保人得依規定，申請返還其應得之保單價值準備金。' },
+      { num: '20', ch: '簡易人壽保險法', text: '保險契約有下列各款情事之一者，除依第二十一條規定辦理外，保險人不負給付保險金額之責任：\n一、被保險人在保險契約發生效力或恢復效力後一年以內故意自殺者。\n二、要保人故意致被保險人於死者。\n三、被保險人因犯罪處死或拒捕或越獄致死者。\n四、被保險人因戰爭或其他變亂致死者。\n五、健康保險之被保險人故意自殺或墮胎所致疾病、失能、流產或死亡；傷害保險之被保險人故意自殺，或因犯罪行為所致傷害、失能或死亡。' },
+      { num: '21', ch: '簡易人壽保險法', text: '有第十六條第二項但書、第十八條、第十九條或前條第一款、第三款、第四款情事發生，其保險費已付足一年以上者，要保人得依規定，申請返還其應得之保單價值準備金。\n有前條第二款情事發生，其保險費已付足一年以上者，保險人應將其保單價值準備金給付與應得之人。' },
+      { num: '22', ch: '簡易人壽保險法', text: '受益人故意致被保險人於死或雖未致死者，無請求死亡人壽保險金額之權。受益人有數人，其中一人故意致被保險人於死者，其他受益人仍得請求全部保險金額。無其他受益人時，其保險金額作為被保險人之遺產。' },
+      { num: '23', ch: '簡易人壽保險法', text: '簡易人壽保險之保險費付足一年以上者，要保人得以保險單為質，在其保單價值準備金額內，向保險人申請借款。\n未滿期之保險契約，於借款未清償前，因保險契約效力停止、終止、滿期或發生保險事故時，其所欠之本息，應於給付之金額內扣抵之。' },
+      { num: '24', ch: '簡易人壽保險法', text: '簡易人壽保險之保險人，不得代位行使要保人或受益人因保險事故所生對於第三人之請求權。' },
+      { num: '25', ch: '簡易人壽保險法', text: '由保險契約所生之權利，自得為請求之日起，經過五年不行使而消滅。' },
+      { num: '26', ch: '簡易人壽保險法', text: '郵政簡易人壽保險契約，得由要保人於保險期間內，依規定申請變更保險金額、繳費期間或保險種類。' },
+      { num: '27', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之資金運用，除存款外，依保險法第一百四十六條第一項第一款至第三款、第五款、第七款、第八款、第一百四十六條之一至第一百四十六條之四、第一百四十六條之七及第一百四十六條之八之規定辦理。\n中華郵政公司得經交通部核可，提供重大公共建設計畫之融資所需款項。但其提供總額，不得超過資金總額百分之三十。' },
+      { num: '28', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之會計帳務，應獨立處理之。' },
+      { num: '29', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之資本，由中華郵政公司按其業務規模及資本適足率規定提撥之。' },
+      { num: '30', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之責任準備金，應依保險法及其相關規定提存之。' },
+      { num: '31', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之管理，除本法規定者外，準用保險法第一百三十七條之一、第一百三十八條之一、第一百三十九條、第一百四十三條之四第一項至第三項、第一百四十四條、第一百四十五條、第一百四十六條之五、第一百四十六條之六、第一百四十六條之九、第一百四十七條、第一百四十八條之一、第一百四十八條之二、第一百四十八條之三及第一百七十七條之規定。' },
+      { num: '32', ch: '簡易人壽保險法', text: '郵政簡易人壽保險之投保規則、保險單格式、條款、費率及準備金提存等事項之監督管理辦法，由交通部會同金融監督管理委員會定之。' },
+      { num: '33', ch: '簡易人壽保險法', text: '中華郵政公司經營郵政簡易人壽保險業務，有違反法令、章程或有礙健全經營之虞時，金融監督管理委員會得予以糾正或命其限期改善，並得視情節之輕重，為下列處分，並通知交通部：\n一、限制其營業或資金運用範圍。\n二、命其停售保險商品或限制其保險商品之開辦。\n三、命其增資。\n四、命其解除經理人或職員之職務。\n五、撤銷法定會議之決議。\n六、其他必要之處置。' },
+      { num: '34', ch: '簡易人壽保險法', text: '金融監督管理委員會得隨時派員或委託適當機構，檢查中華郵政公司之郵政簡易人壽保險業務及財務狀況，或令其於限期內報告營業狀況。' },
+      { num: '35', ch: '簡易人壽保險法', text: '中華郵政公司違反第五條第一項所定限額、第七條第二項、第三項、第七條之一或第二十七條規定者，處新臺幣三十萬元以上一百五十萬元以下罰鍰。' },
+      { num: '36', ch: '簡易人壽保險法', text: '中華郵政公司違反第三十二條所定辦法中有關保險商品之審查、費率、準備金提存或招攬核保理賠之規定者，處新臺幣三十萬元以上一百五十萬元以下罰鍰。' },
+      { num: '37', ch: '簡易人壽保險法', text: '中華郵政公司違反第三十一條準用保險法規定者，依保險法相關罰則處罰之。' },
+      { num: '38', ch: '簡易人壽保險法', text: '中華郵政公司於金融監督管理委員會依第三十四條規定檢查或令其報告時，有規避、妨礙、拒絕檢查，或隱匿毀損帳冊文件，或答復不實、逾期不報者，處新臺幣五十萬元以上二百五十萬元以下罰鍰。' },
+      { num: '39', ch: '簡易人壽保險法', text: '中華郵政公司依本法規定受處罰後，於規定限期內仍不予改正者，得按次處罰。' },
+      { num: '40', ch: '簡易人壽保險法', text: '本法所定之罰鍰，由金融監督管理委員會處罰之，並通知交通部。' },
+      { num: '41', ch: '簡易人壽保險法', text: '本法修正施行前，已訂立之郵政簡易人壽保險契約，其權利義務仍依原契約之規定。' },
+      { num: '42', ch: '簡易人壽保險法', text: '本法施行細則，由交通部會同金融監督管理委員會定之。' },
+      { num: '43', ch: '簡易人壽保險法', text: '本法施行日期，由行政院以命令定之。\n本法修正條文，自公布日施行。' }
+    ]
+  }
+};
+
+/* ============================================================================
+   2. 金融科技知識重點筆記（8 大核心模組）
+   ============================================================================ */
+const FINTECH_DATA = [
+  {
+    id: 'ft-1', title: '1. 金融科技演進與生態系（FinTech 1.0 ~ 4.0）', tags: ['FinTech演進', '破壞式創新'],
+    points: [
+      { subtitle: 'FinTech 1.0（1866~1967）基礎建設期', content: '跨大西洋電纜鋪設、電報與摩斯密碼，促成金融全球化與早期跨國資金移轉（類比時代）。' },
+      { subtitle: 'FinTech 2.0（1967~2008）金融數位化期', content: '1967年巴克萊銀行推出首台 ATM、1971年 NASDAQ 成立、1973年 SWIFT 跨境支付系統、網路銀行興起，以「傳統金融機構」為主導。' },
+      { subtitle: 'FinTech 3.0（2008~迄今）金融科技新創期', content: '2008金融海嘯後信任危機＋智慧型手機普及，新創公司（PayPal、P2P借貸、行動支付）崛起；3.5則指開發中國家（如非洲 M-Pesa、中國支付寶）跳躍式發展。' },
+      { subtitle: 'FinTech 4.0 與破壞式創新', content: '結合 AI、區塊鏈、雲端與開放銀行（Open Banking），強調「以客戶為中心」的場景金融與嵌入型金融（Embedded Finance）。破壞式創新（克里斯汀生提出）指從低階或新市場切入，最終顛覆既有主流業者。' }
+    ]
+  },
+  {
+    id: 'ft-2', title: '2. 雲端運算（Cloud Computing）', tags: ['IaaS', 'PaaS', 'SaaS', '混合雲'],
+    points: [
+      { subtitle: '三大服務模式', content: '① IaaS（基礎設施即服務）：提供虛擬機器、儲存與網路（如 AWS EC2、Azure VM）。② PaaS（平台即服務）：提供開發與執行環境（如 Google App Engine）。③ SaaS（軟體即服務）：直接透過瀏覽器使用應用軟體（如 Gmail、Salesforce）。' },
+      { subtitle: '四大部署模式', content: '公有雲（成本低、彈性高）、私有雲（安全性高、專屬單一機構）、社群雲（特定產業共享，如金融社群雲）、混合雲（結合公有雲與私有雲，核心帳務放私有雲、前端行銷放公有雲，最受銀行青睞）。' },
+      { subtitle: '五大特徵（NIST 定義）', content: '隨需自助服務、廣泛網路存取、資源池化（多租戶）、快速彈性擴充、可量測服務（按量計費）。' }
+    ]
+  },
+  {
+    id: 'ft-3', title: '3. 大數據與人工智慧（Big Data & AI）', tags: ['5V', '機器學習', 'RPA', '生成式AI'],
+    points: [
+      { subtitle: '大數據 5V 特性', content: 'Volume（資料量大）、Velocity（處理速度快）、Variety（資料類型多樣，含結構化與非結構化）、Veracity（真實性與準確度）、Value（商業價值密度低但總價值高）。' },
+      { subtitle: '機器學習（ML）與深度學習（DL）', content: '監督式學習（有標籤，用於信用評分、詐欺偵測）、非監督式學習（無標籤，用於客群分群、異常偵測）、強化學習（試誤獎勵，用於演算法交易）。深度學習以多層類神經網路為核心。' },
+      { subtitle: 'RPA 與生成式 AI 應用', content: 'RPA（流程機器人）適合高重複性、規則明確的後台作業（如對帳、報表）。生成式 AI（GenAI / LLM）應用於智慧客服、理財報告生成、程式碼輔助與法遵文件摘要，需防範「幻覺」與資料外洩風險。' }
+    ]
+  },
+  {
+    id: 'ft-4', title: '4. 區塊鏈與分散式帳本（Blockchain & DLT）', tags: ['公有鏈', '聯盟鏈', '智慧合約', 'CBDC'],
+    points: [
+      { subtitle: '三大類型與共識機制', content: '公有鏈（去中心化、無需許可，如比特幣 PoW、以太坊 PoS）、私有鏈（單一機構控管、速度最快）、聯盟鏈（多家金融機構共同維護，如 R3 Corda、Hyperledger，最適合金融同業清算）。' },
+      { subtitle: '核心特性與智慧合約', content: '去中心化、不可竄改性（雜湊函數 Hash 串接）、透明可追溯、加密安全。智慧合約（Smart Contract）為寫在區塊鏈上的自動化程式，條件達成即自動執行（如自動理賠）。' },
+      { subtitle: 'CBDC 與 DeFi', content: 'CBDC（央行數位貨幣）分為批發型（金融機構間清算）與零售型（一般大眾使用）。DeFi（去中心化金融）透過智慧合約提供無中介的借貸與交易。' }
+    ]
+  },
+  {
+    id: 'ft-5', title: '5. 開放銀行（Open Banking）', tags: ['三階段', 'TSP', 'API'],
+    points: [
+      { subtitle: '核心精神與架構', content: '「資料主權回歸消費者」，經消費者同意後，銀行透過標準化 API 將資料分享給第三方服務提供者（TSP），由財金資訊公司擔任開放 API 管理平台。' },
+      { subtitle: '台灣開放銀行三階段（極高頻考點）', content: '第一階段「公開資料查詢」：不涉個資，如利率、匯率、分行據點。\n第二階段「消費者資訊查詢」：涉及個資，如整合查詢多銀行帳戶餘額、交易明細。\n第三階段「交易面資訊」：可透過 TSP 直接發動轉帳、扣款、申辦金融商品。' }
+    ]
+  },
+  {
+    id: 'ft-6', title: '6. 數位支付與純網銀', tags: ['電子支付', 'TWQR', 'FIDO', '純網銀'],
+    points: [
+      { subtitle: '電子支付機構管理條例（2021合併電票）', content: '將「電子支付」與「電子票證」整併管理，核心業務包含代理收付實質交易款項、收受儲值款項、辦理國內外小額匯兌，並透過財金公司「電支跨機構共用平台」與「TWQR」實現跨機構轉帳與掃碼互通。' },
+      { subtitle: 'NFC 與 FIDO 生物辨識', content: 'NFC（近距離無線通訊，約10公分內）用於感應支付（Apple Pay、Google Pay）。FIDO（Fast IDentity Online）採用公私鑰非對稱加密，生物特徵僅存於使用者裝置端不傳回伺服器，大幅降低密碼外洩風險。' },
+      { subtitle: '台灣三家純網銀', content: '樂天國際商業銀行（首家開業）、連線商業銀行（LINE Bank）、將來商業銀行（NEXT Bank，中華郵政為重要股東之一）。特色為無實體分行、24小時線上服務。' }
+    ]
+  },
+  {
+    id: 'ft-7', title: '7. 監理沙盒與監理科技（Sandbox & RegTech）', tags: ['創新實驗條例', 'RegTech', 'SupTech'],
+    points: [
+      { subtitle: '金融科技發展與創新實驗條例（必考數字）', content: '申請人不限金融業（自然人、獨資、合夥、法人皆可）。實驗期間以「1 年」為限，得申請延長「1 次」，最長「6 個月」（合計最長 18 個月）；但若創新實驗內容涉及「應修正法律」時，延長不以一次為限，全部實驗期間不得逾「3 年」。' },
+      { subtitle: 'RegTech 與 SupTech 差異', content: 'RegTech（法遵科技／監理科技）：協助「金融機構」自動化遵循法規、降低法遵成本（如 KYC、AML 系統）。SupTech（監理科技）：協助「金融監理機關（如金管會）」提升監理效率與即時風險預警。' }
+    ]
+  },
+  {
+    id: 'ft-8', title: '8. 資安與法遵（Cybersecurity & Compliance）', tags: ['零信任', 'ISO 27001', 'AML/KYC'],
+    points: [
+      { subtitle: '零信任架構（Zero Trust）', content: '核心原則為「永不信任，一律驗證（Never Trust, Always Verify）」，不論內部或外部連線，每次存取皆須驗證身分、裝置狀態與最小權限原則。' },
+      { subtitle: 'ISO 27001 與資安三要素（CIA）', content: '資訊安全管理系統國際標準為 ISO 27001；核心三要素為機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）。' },
+      { subtitle: 'AML/CFT 與 KYC', content: '洗錢防制（AML）與打擊資恐（CFT）核心在於認識你的客戶（KYC）、持續交易監控與大額／疑似洗錢交易申報（STR）；金融機構亦須遵循個人資料保護法之告知與最小蒐集原則。' }
+    ]
+  }
+];
+
+/* ============================================================================
+   3. 歷屆考古題庫（44 題：郵政法12、儲匯10、簡壽10、金融科技12）
+   ============================================================================ */
+const DEFAULT_QUESTIONS = [
+  // --- 郵政法 (12題) ---
+  { id: 'q-p1', year: '113年', subject: '郵政法', lawRef: 'postal:6', question: '依郵政法規定，除中華郵政公司及受其委託者外，任何人不得以遞送下列何種文件為營業？', options: ['單件重量 600 公克之一般民眾信函', '國內、外互寄之跨境文件', '單件重量 500 公克以下或單件資費不逾 13 倍基礎郵資之信函', '運送業者附送與貨物有關之通知'], answer: 2, explanation: '依郵政法第6條，明信片、郵簡、政府機關等交寄之信函，及一般人交寄單件重量500公克以下或單件資費不逾13倍基礎郵資之信函屬專營範圍；跨境文件及附送與貨物有關之通知除外。' },
+  { id: 'q-p2', year: '112年', subject: '郵政法', lawRef: 'postal:34', question: '依郵政法規定，寄件人或收件人之郵件補償請求權，自郵件交寄之日起，逾多久不行使而消滅？', options: ['3 個月', '6 個月', '1 年', '5 年'], answer: 1, explanation: '依郵政法第34條，補償請求權自郵件交寄之日起逾「6個月」不行使而消滅；若已確定之補償金請求權則為5年（第35條）。' },
+  { id: 'q-p3', year: '112年', subject: '郵政法', lawRef: 'postal:17', question: '中華郵政公司經主管機關核定廢止其發行之郵票時，應於多久前公告並停止售賣？持有廢止郵票者得於多久內換取新票？', options: ['1個月前公告；6個月內換取', '3個月前公告；1年內換取', '1個月前公告；3個月內換取', '6個月前公告；1年內換取'], answer: 0, explanation: '依郵政法第17條，應於「1個月前」公告並停止售賣；持有人自廢止之日起「6個月內」得向中華郵政公司換取新票。' },
+  { id: 'q-p4', year: '111年', subject: '郵政法', lawRef: 'postal:35', question: '依郵政法規定，郵件補償金確定後，補償金請求權自受領補償人收到通知之日起，逾多久不行使而消滅？', options: ['6 個月', '1 年', '3 年', '5 年'], answer: 3, explanation: '依郵政法第35條，補償金請求權自受領補償人收到通知之日起，逾「5年間」不行使而消滅。' },
+  { id: 'q-p5', year: '113年', subject: '郵政法', lawRef: 'postal:29', question: '依郵政法規定，下列何種郵件若發生「一部遺失、被竊或毀損」，寄件人「不得」向中華郵政公司請求補償？', options: ['包裹郵件', '報值郵件', '普通掛號信函', '保價郵件'], answer: 2, explanation: '依郵政法第29條，包裹、快捷、報值、保價郵件「全部或一部」遺失、被竊或毀損得請求補償；其他各類掛號郵件（如掛號信函）僅限「全部」遺失或被竊時始得請求補償。' },
+  { id: 'q-p6', year: '111年', subject: '郵政法', lawRef: 'postal:33', question: '中華郵政公司於履行郵件補償後，發現原寄郵件之全部或一部時，受領補償者得於收到通知之日起多久內退還補償金請求交付？', options: ['1 個月內', '3 個月內', '6 個月內', '1 年內'], answer: 1, explanation: '依郵政法第33條，應通知受領補償者，得於收到通知之日起「3個月內」退還補償金之全部或一部，請求交付原寄郵件。' },
+  { id: 'q-p7', year: '110年', subject: '郵政法', lawRef: 'postal:39', question: '依郵政法規定，誤收他人之郵件，故意不返還者，應處多少罰鍰？', options: ['新臺幣 1 千元以上 5 千元以下', '新臺幣 2 千元以上 1 萬元以下', '新臺幣 2 萬元以上 10 萬元以下', '新臺幣 9 萬元以下罰金'], answer: 1, explanation: '依郵政法第39條，誤收他人郵件故意不返還者，處新臺幣2千元以上1萬元以下罰鍰。' },
+  { id: 'q-p8', year: '112年', subject: '郵政法', lawRef: 'postal:40', question: '違反郵政法第6條第1項規定，未經委託而以遞送專營文件為營業者，應處多少罰鍰？', options: ['新臺幣 2 萬元以上 10 萬元以下', '新臺幣 10 萬元以上 50 萬元以下', '新臺幣 20 萬元以上 100 萬元以下', '新臺幣 30 萬元以上 150 萬元以下'], answer: 2, explanation: '依郵政法第40條第1項，違反第6條第1項者處新臺幣20萬元以上100萬元以下罰鍰；運送業者違反第6條第2項者處10萬元以上50萬元以下罰鍰。' },
+  { id: 'q-p9', year: '111年', subject: '郵政法', lawRef: 'postal:9', question: '依郵政法規定，下列關於免稅與海難分擔之敘述，何者正確？', options: ['中華郵政公司所有業務均免納一切稅捐', '郵件在航運發生海難時，應依價值比例分擔共同海損', '中華郵政公司經營之遞送郵件業務及供該項業務使用之郵政公用物、業務單據，免納一切稅捐', '郵政資產於任何情形下均不得扣押'], answer: 2, explanation: '依郵政法第9條，僅「遞送郵件業務」及供該項業務使用之郵政公用物、業務單據免納一切稅捐；且郵件在航運發生海難時「不分擔共同海損」。' },
+  { id: 'q-p10', year: '110年', subject: '郵政法', lawRef: 'postal:30', question: '依郵政法第30條規定，保價郵件於下列何種情形下，中華郵政公司「不負」補償責任？', options: ['因地震致損失者', '因颱風致損失者', '因戰事致有損失者', '因水災致損失者'], answer: 2, explanation: '依郵政法第30條第2款但書，一般郵件因天災事變不可抗力不負補償責任，但「保價郵件」以因「戰事」致有損失為限，始不負補償責任。' },
+  { id: 'q-p11', year: '113年', subject: '郵政法', lawRef: 'postal:12', question: '無行為能力人或限制行為能力人，關於郵政事務對中華郵政公司所為之行為，其法律效力為何？', options: ['無效', '效力未定，須法定代理人承認', '視為有行為能力人之行為', '得撤銷'], answer: 2, explanation: '依郵政法第12條，無行為能力人或限制行為能力人，關於郵政事務對中華郵政公司所為之行為，視為有行為能力人之行為。' },
+  { id: 'q-p12', year: '114年', subject: '郵政法', lawRef: 'postal:37', question: '郵政服務人員犯郵政法第36條偽造變造郵票罪者，應如何處斷？', options: ['加重其刑至三分之一', '加重其刑至二分之一', '加重其刑至一倍', '與一般人同罪不加重'], answer: 1, explanation: '依郵政法第37條，郵政服務人員犯第36條之罪或刑法第202條、第204條關於郵票之罪者，加重其刑至「二分之一」。' },
+
+  // --- 郵政儲金匯兌法 (10題) ---
+  { id: 'q-s1', year: '113年', subject: '郵政儲金匯兌法', lawRef: 'savings:2', question: '依郵政儲金匯兌法規定，郵政儲金匯兌事務之主管機關、業務監督機關及涉及外匯業務之許可機關分別為何？', options: ['財政部、金管會、中央銀行', '交通部、金管會、中央銀行', '交通部、財政部、金管會', '金管會、交通部、中央銀行'], answer: 1, explanation: '依郵政儲金匯兌法第2條，屬交通部主管，業務並受金融監督管理委員會監督；涉及外匯業務經營者，應經中央銀行許可。' },
+  { id: 'q-s2', year: '112年', subject: '郵政儲金匯兌法', lawRef: 'savings:16', question: '依郵政儲金匯兌法規定，存簿儲金每一人或每一團體僅得為幾戶？又超過計息最高存款限額之數如何處理？', options: ['限二戶；超過部分減半計息', '限一戶；超過限額之數不給利息', '不限戶數；超過限額不給利息', '限一戶；超過部分強制轉存定存'], answer: 1, explanation: '依郵政儲金匯兌法第16條，存簿儲金每一人或每一團體僅得為一戶；超過計息最高存款限額之數，不給利息（政府機關、自治團體或公益法人不適用）。' },
+  { id: 'q-s3', year: '113年', subject: '郵政儲金匯兌法', lawRef: 'savings:19', question: '依郵政儲金匯兌法規定，下列何種郵政儲金之利息應免一切稅捐？', options: ['定期儲金', '存簿儲金', '劃撥儲金', '以上皆免稅'], answer: 1, explanation: '依郵政儲金匯兌法第19條，僅「存簿儲金」之利息，應免一切稅捐。' },
+  { id: 'q-s4', year: '112年', subject: '郵政儲金匯兌法', lawRef: 'savings:23', question: '依郵政儲金匯兌法規定，郵政匯票受款人之兌領請求權，自發票日起算，幾年間不行使因時效而消滅？', options: ['1 年', '2 年', '3 年', '5 年'], answer: 2, explanation: '依郵政儲金匯兌法第23條，郵政匯票受款人之兌領請求權，自發票日起算「3年間」不行使，因時效而消滅。' },
+  { id: 'q-s5', year: '111年', subject: '郵政儲金匯兌法', lawRef: 'savings:24', question: '郵政匯票逾兌領請求權時效期間未經兌款者，中華郵政公司應如何處理？', options: ['沒入國庫', '通知匯款人領回，並退還匯費', '通知匯款人領回，不得要求退還匯費', '自動轉入受款人存簿帳戶'], answer: 2, explanation: '依郵政儲金匯兌法第24條，應通知匯款人領回，不得要求退還匯費。' },
+  { id: 'q-s6', year: '111年', subject: '郵政儲金匯兌法', lawRef: 'savings:11', question: '中華郵政公司非依下列何者，不得接受第三人有關停止帳戶交易活動或給付匯款之請求？', options: ['僅須第三人提出切結書', '法院之裁判、檢察官之書面通知或其他法律之規定', '警察機關之口頭通知', '交通部之行政命令'], answer: 1, explanation: '依郵政儲金匯兌法第11條第1項，非依法院之裁判或檢察官之書面通知或其他法律之規定，不得接受第三人停止帳戶交易或給付匯款之請求。' },
+  { id: 'q-s7', year: '110年', subject: '郵政儲金匯兌法', lawRef: 'savings:29', question: '依郵政儲金匯兌法規定，中華郵政公司若「未依中央銀行規定提存存款準備金」，其罰鍰應由哪一機關處罰？', options: ['交通部', '金融監督管理委員會', '中央銀行', '財政部'], answer: 2, explanation: '依郵政儲金匯兌法第29條，本法罰鍰原則由金管會處罰，但第26條第5款（未依規定提存存款準備金）由「中央銀行」處罰，且均應通知交通部。' },
+  { id: 'q-s8', year: '112年', subject: '郵政儲金匯兌法', lawRef: 'savings:4', question: '依郵政儲金匯兌法規定，郵政禮券屬於下列何種性質之證券？', options: ['記名有價證券', '無記名有價證券', '指示證券', '不可轉讓存單'], answer: 1, explanation: '依郵政儲金匯兌法第4條第3款，郵政禮券指中華郵政公司發行，依面額對持有人無條件付款之「無記名有價證券」。' },
+  { id: 'q-s9', year: '110年', subject: '郵政儲金匯兌法', lawRef: 'savings:15', question: '儲戶提取存款之憑證或印鑑遺失，在未辦妥掛失止付前，中華郵政公司已依規定程序並盡善良管理人注意義務給付者，若係遭人冒領，責任歸屬為何？', options: ['中華郵政公司負全責', '中華郵政公司與儲戶各負一半', '中華郵政公司不負責任', '由保險公司理賠'], answer: 2, explanation: '依郵政儲金匯兌法第15條，在儲戶未辦妥掛失止付前，中華郵政公司已依規定程序並盡善良管理人注意義務給付者，縱係冒領，亦不負責任。' },
+  { id: 'q-s10', year: '114年', subject: '郵政儲金匯兌法', lawRef: 'savings:27', question: '中華郵政公司於金管會派員檢查儲匯業務時，規避、妨礙或拒絕檢查者，應處多少罰鍰？', options: ['新臺幣 20 萬元以上 100 萬元以下', '新臺幣 30 萬元以上 150 萬元以下', '新臺幣 50 萬元以上 250 萬元以下', '新臺幣 100 萬元以上 500 萬元以下'], answer: 2, explanation: '依郵政儲金匯兌法第27條，規避、妨礙、拒絕檢查或隱匿帳冊等，處新臺幣50萬元以上250萬元以下罰鍰。' },
+
+  // --- 簡易人壽保險法 (10題) ---
+  { id: 'q-i1', year: '113年', subject: '簡易人壽保險法', lawRef: 'insurance:7', question: '依112年11月修正之簡易人壽保險法第7條，以未滿15歲未成年人為被保險人訂立之保險契約，被保險人滿15歲前死亡者，保險人得給付喪葬費用，其金額上限為何？', options: ['不得超過新臺幣 50 萬元', '不得超過遺產及贈與稅法第 17 條遺產稅喪葬費扣除額之一半', '不得超過已繳保險費總額', '完全不得給付任何金額'], answer: 1, explanation: '依簡易人壽保險法第7條第2、3項，未滿15歲前死亡者得給付喪葬費用，其保險金額不得超過遺產及贈與稅法第17條有關遺產稅喪葬費扣除額之一半。' },
+  { id: 'q-i2', year: '112年', subject: '簡易人壽保險法', lawRef: 'insurance:6', question: '依簡易人壽保險法規定，下列關於被保險人投保條件之敘述，何者正確？', options: ['須經指定醫院體檢合格', '免施以健康檢查，且非中華民國國民不得為被保險人', '外國人只要有居留證即可為被保險人', '僅 50 歲以上須體檢'], answer: 1, explanation: '依簡易人壽保險法第6條（免施以健康檢查）及第7條第1項（非中華民國國民，不得為被保險人）。' },
+  { id: 'q-i3', year: '113年', subject: '簡易人壽保險法', lawRef: 'insurance:13', question: '依簡易人壽保險法第13條，續期保險費自繳費日起1個月未交付，保險人應於幾日內催告？並自當期繳費日起算幾個月為寬限期間？', options: ['5 日內催告；2 個月寬限期', '10 日內催告；3 個月寬限期', '15 日內催告；3 個月寬限期', '10 日內催告；6 個月寬限期'], answer: 1, explanation: '依簡易人壽保險法第13條，應於「10日內」催告，並自當期繳費日起算「3個月」為寬限期間。' },
+  { id: 'q-i4', year: '112年', subject: '簡易人壽保險法', lawRef: 'insurance:14', question: '簡易人壽保險契約停止效力後，要保人得於幾年以內申請恢復契約效力？', options: ['1 年以內', '2 年以內', '3 年以內', '5 年以內'], answer: 1, explanation: '依簡易人壽保險法第14條，保險契約停止效力後，要保人得於「2年以內」申請恢復契約效力。' },
+  { id: 'q-i5', year: '111年', subject: '簡易人壽保險法', lawRef: 'insurance:20', question: '依簡易人壽保險法第20條，被保險人在保險契約發生效力或恢復效力後多久以內故意自殺者，保險人不負給付保險金額之責任？', options: ['6 個月以內', '1 年以內', '2 年以內', '3 年以內'], answer: 1, explanation: '依簡易人壽保險法第20條第1款，為「1年以內」故意自殺者免責（注意：一般保險法第109條為2年，此為郵政簡壽法極高頻考點！）。' },
+  { id: 'q-i6', year: '111年', subject: '簡易人壽保險法', lawRef: 'insurance:25', question: '依簡易人壽保險法第25條，由保險契約所生之權利，自得為請求之日起，經過幾年不行使而消滅？', options: ['2 年', '3 年', '5 年', '10 年'], answer: 2, explanation: '依簡易人壽保險法第25條，請求權消滅時效為「5年」（一般保險法第65條為2年，務必區分！）。' },
+  { id: 'q-i7', year: '110年', subject: '簡易人壽保險法', lawRef: 'insurance:19', question: '簡易人壽保險契約終止時，要保人須付足多久以上之保險費，始得申請返還其應得之保單價值準備金？', options: ['6 個月以上', '1 年以上', '2 年以上', '3 年以上'], answer: 1, explanation: '依簡易人壽保險法第19條，保險費已付足「1年以上」者，要保人得申請返還應得之保單價值準備金；申請保單質借亦同（第23條）。' },
+  { id: 'q-i8', year: '112年', subject: '簡易人壽保險法', lawRef: 'insurance:24', question: '依簡易人壽保險法第24條，關於保險人代位求償權之規定，下列何者正確？', options: ['保險人給付後得代位行使對第三人之請求權', '保險人不得代位行使要保人或受益人因保險事故所生對於第三人之請求權', '僅傷害險附約得代位求償', '經要保人同意得代位求償'], answer: 1, explanation: '依簡易人壽保險法第24條，保險人「不得」代位行使要保人或受益人因保險事故所生對於第三人之請求權。' },
+  { id: 'q-i9', year: '113年', subject: '簡易人壽保險法', lawRef: 'insurance:27', question: '依簡易人壽保險法第27條，中華郵政公司經交通部核可提供重大公共建設計畫融資所需款項，其提供總額不得超過資金總額之多少百分比？', options: ['百分之十', '百分之二十', '百分之三十', '百分之四十'], answer: 2, explanation: '依簡易人壽保險法第27條第2項，提供總額不得超過資金總額「百分之三十」。' },
+  { id: 'q-i10', year: '114年', subject: '簡易人壽保險法', lawRef: 'insurance:5', question: '郵政簡易人壽保險之保險金額超過最高限額時，其法律效果為何？', options: ['契約全部無效', '超過部分之契約無效，超過部分所繳保險費應無息退還', '超過部分無效，已繳保費不予退還', '超過部分改為加息退還'], answer: 1, explanation: '依簡易人壽保險法第5條第2項，超過部分之契約無效，超過部分所繳之保險費，應予「無息退還」。' },
+
+  // --- 金融科技知識 (12題) ---
+  { id: 'q-f1', year: '113年', subject: '金融科技知識', lawRef: '', question: '我國「開放銀行（Open Banking）」規劃分為三個階段，請問第二階段的開放內容為何？', options: ['公開資料查詢（如利率、匯率）', '消費者資訊查詢（如帳戶餘額、交易明細）', '交易面資訊（如轉帳、扣款）', '跨國區塊鏈清算'], answer: 1, explanation: '台灣開放銀行三階段依序為：①公開資料查詢、②消費者資訊查詢、③交易面資訊。' },
+  { id: 'q-f2', year: '113年', subject: '金融科技知識', lawRef: '', question: '依我國「金融科技發展與創新實驗條例」（監理沙盒），創新實驗期間以多久為限？得申請延長一次最長多久？', options: ['6 個月；延長最長 6 個月', '1 年；延長最長 6 個月', '1 年；延長最長 1 年', '2 年；延長最長 1 年'], answer: 1, explanation: '創新實驗期間以「1年」為限，得申請延長1次，最長「6個月」；但若涉及修法，全部實驗期間不得逾3年。' },
+  { id: 'q-f3', year: '112年', subject: '金融科技知識', lawRef: '', question: '在雲端運算服務模式中，銀行直接租用雲端廠商的虛擬伺服器與儲存空間，自行安裝作業系統與應用程式，此屬於何種模式？', options: ['IaaS（基礎設施即服務）', 'PaaS（平台即服務）', 'SaaS（軟體即服務）', 'DaaS（資料即服務）'], answer: 0, explanation: 'IaaS 提供底層運算、儲存與網路虛擬硬體資源；PaaS 提供開發平台；SaaS 直接提供完整軟體。' },
+  { id: 'q-f4', year: '112年', subject: '金融科技知識', lawRef: '', question: '關於大數據（Big Data）的 5V 特性，下列何者「不屬於」5V 之一？', options: ['Volume（資料量大）', 'Velocity（速度快）', 'Variety（多樣性）', 'Visibility（可視性）'], answer: 3, explanation: '大數據 5V 為 Volume（量）、Velocity（速）、Variety（多樣）、Veracity（真實性）、Value（價值）。' },
+  { id: 'q-f5', year: '113年', subject: '金融科技知識', lawRef: '', question: '在區塊鏈分類中，由多家金融機構共同組成並管理節點、僅限授權成員參與共識的區塊鏈，稱為什麼？', options: ['公有鏈（Public Blockchain）', '私有鏈（Private Blockchain）', '聯盟鏈（Consortium Blockchain）', '側鏈（Sidechain）'], answer: 2, explanation: '聯盟鏈由特定群體（如多家銀行）共同維護，兼具效率、隱私與部分去中心化，最適合金融同業應用。' },
+  { id: 'q-f6', year: '111年', subject: '金融科技知識', lawRef: '', question: '協助「金融監理機關（如金管會）」運用科技提升監理效率與即時偵測市場風險的技術，稱為什麼？', options: ['RegTech（法遵科技）', 'SupTech（監理科技）', 'InsurTech（保險科技）', 'WealthTech（財富科技）'], answer: 1, explanation: 'SupTech（Supervisory Technology）是給「監理機關」用的；RegTech（Regulatory Technology）則是協助「金融機構」遵循法規。' },
+  { id: 'q-f7', year: '112年', subject: '金融科技知識', lawRef: '', question: '關於 FIDO（Fast IDentity Online）生物辨識身分驗證標準之敘述，下列何者正確？', options: ['使用者的指紋資料會上傳並集中儲存於銀行伺服器', '採用公私鑰非對稱加密，生物特徵僅存於使用者個人裝置端', '僅能使用傳統靜態密碼登入', '屬於近距離無線感應晶片標準'], answer: 1, explanation: 'FIDO 的核心安全設計在於生物特徵僅留存在使用者手機裝置端，驗證時透過私鑰簽章，伺服器僅存公鑰，避免個資外洩。' },
+  { id: 'q-f8', year: '111年', subject: '金融科技知識', lawRef: '', question: '在資訊安全管理中，「零信任架構（Zero Trust Architecture）」的核心原則為何？', options: ['內網一律信任、外網嚴格檢查', '永不信任，一律驗證（Never Trust, Always Verify）', '只要通過防火牆即永久授權', '完全禁止使用雲端服務'], answer: 1, explanation: '零信任架構揚棄傳統內外網邊界防禦思維，主張「永不信任，一律驗證」與最小權限原則。' },
+  { id: 'q-f9', year: '113年', subject: '金融科技知識', lawRef: '', question: '下列何者「不是」台灣目前核准設立的三家純網路銀行之一？', options: ['樂天國際商業銀行', '連線商業銀行（LINE Bank）', '將來商業銀行（NEXT Bank）', '街口商業銀行'], answer: 3, explanation: '台灣三家純網銀為樂天國際商銀、LINE Bank（連線商銀）及將來銀行（NEXT Bank，中華郵政為大股東之一）。' },
+  { id: 'q-f10', year: '110年', subject: '金融科技知識', lawRef: '', question: '金融機構導入 RPA（Robotic Process Automation，流程機器人）最適合應用於下列何種場景？', options: ['高重複性、規則明確的後台資料登打與對帳作業', '高度仰賴同理心的複雜客訴安撫', '企業併購策略決策', '無固定規則的創意行銷企劃'], answer: 0, explanation: 'RPA 擅長模擬人類操作電腦，執行規則明確、高重複性、跨系統的標準化流程。' },
+  { id: 'q-f11', year: '114年', subject: '金融科技知識', lawRef: '', question: '關於 FinTech 發展演進階段，1967 年第一台 ATM 誕生、SWIFT 成立與網路銀行興起，屬於哪一個階段？', options: ['FinTech 1.0', 'FinTech 2.0', 'FinTech 3.0', 'FinTech 4.0'], answer: 1, explanation: 'FinTech 2.0（1967~2008）為金融數位化時期，以 ATM、SWIFT、NASDAQ 與網銀為代表。' },
+  { id: 'q-f12', year: '114年', subject: '金融科技知識', lawRef: '', question: '我國推動跨機構行動支付掃碼互通的共用規格標準「TWQR」，是由哪一個機構負責建置與維運？', options: ['臺灣證券交易所', '財金資訊股份有限公司', '中央存款保險公司', '聯徵中心'], answer: 1, explanation: 'TWQR 由財金資訊公司整合各銀行與電子支付機構建置，實現跨機構掃碼支付與轉帳互通。' }
+];
+
+/* ============================================================================
+   4. 狀態管理與 localStorage
+   ============================================================================ */
+const LS_KEYS = {
+  BOOKMARKS: 'postExam_lawBookmarks',
+  STATS: 'postExam_stats',
+  WRONG: 'postExam_wrongMap',
+  HISTORY: 'postExam_history',
+  CUSTOM_Q: 'postExam_customQuestions'
+};
+
+let appState = {
+  activeLaw: 'postal',
+  clozeMode: false,
+  bookmarkOnly: false,
+  quiz: {
+    active: false,
+    mode: 'practice',
+    list: [],
+    idx: 0,
+    answers: {},
+    submitted: false,
+    timerSec: 0,
+    timerId: null
+  }
+};
+
+function getLS(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch { return fallback; }
+}
+function setLS(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); }
+  catch { showToast('瀏覽器儲存空間不足', true); }
+}
+function getAllQuestions() {
+  return [...getLS(LS_KEYS.CUSTOM_Q, []), ...DEFAULT_QUESTIONS];
+}
+
+function showToast(msg, isErr = false) {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' error' : '');
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = '0.3s'; setTimeout(() => el.remove(), 300); }, 2500);
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ============================================================================
+   5. 主頁籤切換
+   ============================================================================ */
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  const map = { laws: 0, fintech: 1, quiz: 2, dashboard: 3 };
+  document.querySelectorAll('#main-nav .nav-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === map[tabId]);
+  });
+  if (tabId === 'dashboard') renderDashboard();
+}
+
+/* ============================================================================
+   6. 頁籤一：郵政三法全條文 + 遮蔽模式 + 書籤 + 搜尋
+   ============================================================================ */
+const CLOZE_REGEX = /(交通部|金融監督管理委員會|中央銀行|行政院|財政部|新臺幣[一二三四五六七八九十百千萬億]+元(?:以上[一二三四五六七八九十百千萬億]+元以下)?|百分之[一二三四五六七八九十百]+|[一二三四五六七八九十百千萬]+(?:年以內|年間|年以上|年|個月前|個月內|個月|日內|日|歲|公克|倍|戶|次|分之[一二三四五六七八九十]+))/g;
+
+function selectLaw(lawKey) {
+  appState.activeLaw = lawKey;
+  const keys = ['postal', 'savings', 'insurance'];
+  document.querySelectorAll('#law-sub-tabs .sub-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', keys[i] === lawKey);
+  });
+  renderLaws();
+}
+
+function toggleClozeMode() {
+  appState.clozeMode = !appState.clozeMode;
+  document.getElementById('cloze-toggle-btn').classList.toggle('active', appState.clozeMode);
+  document.getElementById('cloze-hint').style.display = appState.clozeMode ? 'block' : 'none';
+  renderLaws();
+}
+
+function toggleBookmarkFilter() {
+  appState.bookmarkOnly = !appState.bookmarkOnly;
+  document.getElementById('bm-filter-btn').classList.toggle('active', appState.bookmarkOnly);
+  renderLaws();
+}
+
+function toggleBookmark(artKey) {
+  let bms = getLS(LS_KEYS.BOOKMARKS, []);
+  if (bms.includes(artKey)) {
+    bms = bms.filter(x => x !== artKey);
+    showToast('已移除法條書籤');
+  } else {
+    bms.push(artKey);
+    showToast('⭐ 已加入法條重點書籤');
+  }
+  setLS(LS_KEYS.BOOKMARKS, bms);
+  renderLaws();
+}
+
+function formatLawText(text, kw) {
+  let html = esc(text);
+  if (appState.clozeMode) {
+    html = html.replace(CLOZE_REGEX, '<span class="cloze" onclick="this.classList.toggle(\'revealed\')" title="點擊揭曉">$1</span>');
+  }
+  if (kw) {
+    const safeKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 避開 HTML 標籤內取代
+    html = html.replace(new RegExp(`(?![^<]*>)(${safeKw})`, 'gi'), '<mark>$1</mark>');
+  }
+  return html;
+}
+
+function renderLaws(jumpTargetId = '') {
+  const law = LAWS_DATA[appState.activeLaw];
+  const kw = document.getElementById('law-search').value.trim();
+  const bms = getLS(LS_KEYS.BOOKMARKS, []);
+
+  document.getElementById('law-meta').textContent = `最新修正：${law.updated}`;
+  document.getElementById('law-official-link').href = law.url;
+
+  // 更新條號快速跳轉選單
+  const jumpSel = document.getElementById('law-jump');
+  jumpSel.innerHTML = '<option value="">快速跳轉至條號...</option>' +
+    law.articles.map(a => `<option value="art-${appState.activeLaw}-${a.num}">第 ${a.num} 條</option>`).join('');
+
+  const filtered = law.articles.filter(a => {
+    const key = `${appState.activeLaw}:${a.num}`;
+    if (appState.bookmarkOnly && !bms.includes(key)) return false;
+    if (kw && !a.text.includes(kw) && !(`第${a.num}條`).includes(kw)) return false;
+    return true;
+  });
+
+  const container = document.getElementById('law-content');
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="card muted" style="text-align:center; padding:30px;">查無符合條件之法條，請調整搜尋關鍵字或篩選條件。</div>';
+    return;
+  }
+
+  let html = '';
+  let lastCh = '';
+  filtered.forEach(a => {
+    if (a.ch !== lastCh) {
+      html += `<div class="chapter-header">${esc(a.ch)}</div>`;
+      lastCh = a.ch;
+    }
+    const key = `${appState.activeLaw}:${a.num}`;
+    const isBm = bms.includes(key);
+    html += `
+      <div class="article-card" id="art-${appState.activeLaw}-${a.num}">
+        <div class="article-head">
+          <span class="article-num">第 ${a.num} 條</span>
+          <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${key}')" style="${isBm ? 'background:#FEF3C7; border-color:#D97706; color:#92400E;' : ''}">
+            ${isBm ? '⭐ 已收藏' : '☆ 收藏'}
+          </button>
+        </div>
+        <div class="article-text">${formatLawText(a.text, kw)}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+
+  if (jumpTargetId) jumpToArticle(jumpTargetId);
+}
+
+function jumpToArticle(elId) {
+  if (!elId) return;
+  const el = document.getElementById(elId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('highlight-jump');
+    setTimeout(() => el.classList.remove('highlight-jump'), 2400);
+  }
+}
+
+function jumpFromQuizToLaw(lawRef) {
+  if (!lawRef || !lawRef.includes(':')) return;
+  const [lawKey, num] = lawRef.split(':');
+  if (!LAWS_DATA[lawKey]) return;
+  document.getElementById('law-search').value = '';
+  appState.bookmarkOnly = false;
+  document.getElementById('bm-filter-btn').classList.remove('active');
+  switchTab('laws');
+  selectLaw(lawKey);
+  setTimeout(() => jumpToArticle(`art-${lawKey}-${num}`), 120);
+}
+
+/* ============================================================================
+   7. 頁籤二：金融科技知識重點筆記
+   ============================================================================ */
+function renderFintech() {
+  const kw = document.getElementById('ft-search').value.trim().toLowerCase();
+  const container = document.getElementById('fintech-content');
+  const filtered = FINTECH_DATA.filter(m => {
+    if (!kw) return true;
+    return m.title.toLowerCase().includes(kw) ||
+      m.tags.some(t => t.toLowerCase().includes(kw)) ||
+      m.points.some(p => p.subtitle.toLowerCase().includes(kw) || p.content.toLowerCase().includes(kw));
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="card muted" style="text-align:center;">查無相關金融科技重點。</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((m, idx) => `
+    <div class="ft-card ${idx === 0 || kw ? 'open' : ''}">
+      <div class="ft-header" onclick="this.parentElement.classList.toggle('open')">
+        <span>${esc(m.title)}</span>
+        <div class="flex-row" style="gap:6px;">
+          ${m.tags.map(t => `<span class="badge badge-green">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+      <div class="ft-body">
+        ${m.points.map(p => `
+          <div class="ft-item">
+            <h4>▸ ${esc(p.subtitle)}</h4>
+            <p style="white-space:pre-line;">${esc(p.content)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAllFintech(open) {
+  document.querySelectorAll('#fintech-content .ft-card').forEach(c => c.classList.toggle('open', open));
+}
+
+/* ============================================================================
+   8. 頁籤三：歷屆考古題線上測驗系統
+   ============================================================================ */
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function toggleExamOptions() {
+  // 保持簡潔，兩模式皆可選題數
+}
+
+function startQuiz(forceWrong = false) {
+  const subject = forceWrong ? 'WRONG' : document.getElementById('quiz-subject').value;
+  const mode = forceWrong ? 'practice' : document.getElementById('quiz-mode').value;
+  const countVal = forceWrong ? 'ALL' : document.getElementById('quiz-count').value;
+  const shuffleQ = document.getElementById('quiz-shuffle-q').checked;
+  const shuffleOpt = document.getElementById('quiz-shuffle-opt').checked;
+
+  const wrongMap = getLS(LS_KEYS.WRONG, {});
+  let pool = getAllQuestions().filter(q => {
+    if (subject === 'WRONG') return !!wrongMap[q.id];
+    if (subject !== 'ALL' && q.subject !== subject) return false;
+    return true;
+  });
+
+  if (pool.length === 0) {
+    showToast(subject === 'WRONG' ? '目前錯題本是空的，太棒了！' : '該科目目前無題目', true);
+    return;
+  }
+
+  if (shuffleQ) pool = shuffleArr(pool);
+  if (countVal !== 'ALL') pool = pool.slice(0, parseInt(countVal, 10));
+
+  // 準備選項（若打亂選項則重新映射正解索引）
+  const prepared = pool.map(q => {
+    const indexed = q.options.map((text, i) => ({ text, isAns: i === q.answer }));
+    const finalOpts = shuffleOpt ? shuffleArr(indexed) : indexed;
+    return {
+      ...q,
+      displayOptions: finalOpts.map(o => o.text),
+      displayAnswer: finalOpts.findIndex(o => o.isAns)
+    };
+  });
+
+  clearInterval(appState.quiz.timerId);
+  appState.quiz = {
+    active: true, mode, list: prepared, idx: 0, answers: {}, submitted: false,
+    timerSec: prepared.length * 60, timerId: null
+  };
+
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'block';
+  document.getElementById('quiz-mode-badge').textContent = mode === 'practice' ? '即時練習模式' : '模擬考試模式';
+  document.getElementById('btn-submit-exam').style.display = mode === 'exam' ? 'inline-flex' : 'none';
+
+  const timerEl = document.getElementById('quiz-timer');
+  if (mode === 'exam') {
+    timerEl.style.display = 'inline-block';
+    updateQuizTimer();
+    appState.quiz.timerId = setInterval(() => {
+      appState.quiz.timerSec--;
+      updateQuizTimer();
+      if (appState.quiz.timerSec <= 0) {
+        clearInterval(appState.quiz.timerId);
+        showToast('⏰ 考試時間到，系統自動交卷！');
+        submitExam();
+      }
+    }, 1000);
+  } else {
+    timerEl.style.display = 'none';
+  }
+
+  renderQuizQuestion();
+}
+
+function updateQuizTimer() {
+  const s = Math.max(0, appState.quiz.timerSec);
+  const m = Math.floor(s / 60), r = s % 60;
+  document.getElementById('quiz-timer').textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function renderQuizQuestion() {
+  const qz = appState.quiz;
+  const q = qz.list[qz.idx];
+  const labels = ['A', 'B', 'C', 'D'];
+  const userAns = qz.answers[qz.idx];
+  const showFeedback = (qz.mode === 'practice' && userAns !== undefined) || (qz.mode === 'exam' && qz.submitted);
+
+  document.getElementById('quiz-progress-text').textContent = `第 ${qz.idx + 1} / ${qz.list.length} 題`;
+  document.getElementById('btn-prev-q').disabled = qz.idx === 0;
+  document.getElementById('btn-next-q').disabled = qz.idx === qz.list.length - 1;
+
+  // 題號導覽格
+  document.getElementById('quiz-nav-grid').innerHTML = qz.list.map((item, i) => {
+    let cls = 'q-dot';
+    if (i === qz.idx) cls += ' current';
+    const a = qz.answers[i];
+    if (a !== undefined) {
+      if (qz.mode === 'practice' || qz.submitted) {
+        cls += (a === item.displayAnswer) ? ' dot-correct' : ' dot-wrong';
+      } else {
+        cls += ' answered';
+      }
+    }
+    return `<button class="${cls}" onclick="jumpQuizIdx(${i})">${i + 1}</button>`;
+  }).join('');
+
+  // 題目卡片
+  let html = `
+    <div class="flex-row space-between" style="margin-bottom:10px;">
+      <div class="flex-row" style="gap:6px;">
+        <span class="badge badge-green">${esc(q.subject)}</span>
+        <span class="badge badge-gray">${esc(q.year)}</span>
+      </div>
+      ${showFeedback ? (userAns === q.displayAnswer
+        ? '<span class="badge" style="background:#ECFDF5; color:#059669;">✔ 答對</span>'
+        : `<span class="badge" style="background:#FEF2F2; color:#DC2626;">✘ 答錯（正解：${labels[q.displayAnswer]}）</span>`) : ''}
+    </div>
+    <div style="font-size:16px; font-weight:700; margin-bottom:14px;">${qz.idx + 1}. ${esc(q.question)}</div>
+    <div>
+      ${q.displayOptions.map((opt, oi) => {
+        let cls = 'quiz-option';
+        if (showFeedback) {
+          if (oi === q.displayAnswer) cls += ' correct';
+          else if (oi === userAns) cls += ' wrong';
+        } else if (oi === userAns) {
+          cls += ' selected';
+        }
+        return `<button class="${cls}" ${showFeedback && qz.mode === 'exam' ? 'disabled' : ''} onclick="answerQuiz(${oi})">
+          <strong>(${labels[oi]})</strong><span>${esc(opt)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+  `;
+
+  if (showFeedback) {
+    html += `
+      <div style="background:var(--postal-light); border:1px solid var(--postal-border); border-radius:12px; padding:14px; margin-top:12px; font-size:13.5px;">
+        <div style="font-weight:700; color:var(--postal-dark); margin-bottom:4px;">💡 詳細解析</div>
+        <div>${esc(q.explanation)}</div>
+        ${q.lawRef && q.lawRef.includes(':') ? `
+          <div style="margin-top:8px;">
+            <button class="btn btn-outline btn-sm" onclick="jumpFromQuizToLaw('${q.lawRef}')">📖 查看對應法條</button>
+          </div>` : ''}
+      </div>
+    `;
+  }
+
+  document.getElementById('quiz-question-card').innerHTML = html;
+}
+
+function answerQuiz(optIdx) {
+  const qz = appState.quiz;
+  if (qz.mode === 'exam' && qz.submitted) return;
+  if (qz.mode === 'practice' && qz.answers[qz.idx] !== undefined) return;
+  qz.answers[qz.idx] = optIdx;
+  if (qz.mode === 'practice') {
+    recordSingleAnswer(qz.list[qz.idx], optIdx);
+  }
+  renderQuizQuestion();
+}
+
+function moveQuiz(delta) {
+  const next = appState.quiz.idx + delta;
+  if (next >= 0 && next < appState.quiz.list.length) {
+    appState.quiz.idx = next;
+    renderQuizQuestion();
+  }
+}
+
+function jumpQuizIdx(i) {
+  appState.quiz.idx = i;
+  renderQuizQuestion();
+}
+
+function submitExam() {
+  const qz = appState.quiz;
+  if (qz.submitted) return;
+  clearInterval(qz.timerId);
+  qz.submitted = true;
+  document.getElementById('btn-submit-exam').style.display = 'none';
+
+  let correct = 0;
+  qz.list.forEach((q, i) => {
+    const ua = qz.answers[i];
+    if (ua === q.displayAnswer) correct++;
+    if (ua !== undefined) recordSingleAnswer(q, ua);
+  });
+
+  const score = Math.round((correct / qz.list.length) * 100);
+  const hist = getLS(LS_KEYS.HISTORY, []);
+  hist.unshift({
+    date: new Date().toLocaleString('zh-TW', { hour12: false }),
+    total: qz.list.length,
+    correct,
+    score
+  });
+  setLS(LS_KEYS.HISTORY, hist.slice(0, 15));
+
+  const resEl = document.getElementById('quiz-result');
+  resEl.style.display = 'block';
+  resEl.innerHTML = `
+    <div class="card" style="background:linear-gradient(135deg, var(--postal), var(--postal-dark)); color:#fff; margin-top:16px;">
+      <div class="flex-row space-between">
+        <div>
+          <div style="font-size:13px; color:#D1FAE5;">模擬考試成績報告</div>
+          <div style="font-size:32px; font-weight:800; margin:4px 0;">${score} 分 <span style="font-size:15px; font-weight:500;">（答對 ${correct} / ${qz.list.length} 題）</span></div>
+          <div style="font-size:12px; color:#D1FAE5;">答錯題目已自動加入錯題本，您可直接點擊上方題號格逐題檢討詳解。</div>
+        </div>
+        <button class="btn" style="background:#fff; color:var(--postal);" onclick="exitQuiz()">返回測驗設定</button>
+      </div>
+    </div>
+  `;
+  renderQuizQuestion();
+  resEl.scrollIntoView({ behavior: 'smooth' });
+}
+
+function exitQuiz() {
+  clearInterval(appState.quiz.timerId);
+  appState.quiz.active = false;
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-setup').style.display = 'block';
+}
+
+function recordSingleAnswer(q, chosenDisplayIdx) {
+  const isCorrect = chosenDisplayIdx === q.displayAnswer;
+  const stats = getLS(LS_KEYS.STATS, { total: 0, correct: 0, bySubject: {} });
+  stats.total++;
+  if (isCorrect) stats.correct++;
+  if (!stats.bySubject[q.subject]) stats.bySubject[q.subject] = { total: 0, correct: 0 };
+  stats.bySubject[q.subject].total++;
+  if (isCorrect) stats.bySubject[q.subject].correct++;
+  setLS(LS_KEYS.STATS, stats);
+
+  const wrongMap = getLS(LS_KEYS.WRONG, {});
+  if (!isCorrect) {
+    wrongMap[q.id] = {
+      wrongText: q.displayOptions[chosenDisplayIdx],
+      date: new Date().toLocaleDateString('zh-TW')
+    };
+    setLS(LS_KEYS.WRONG, wrongMap);
+  }
+}
+
+/* ============================================================================
+   9. 頁籤四：錯題本、成績儀表板＆JSON題庫擴充
+   ============================================================================ */
+function renderDashboard() {
+  const stats = getLS(LS_KEYS.STATS, { total: 0, correct: 0, bySubject: {} });
+  const wrongMap = getLS(LS_KEYS.WRONG, {});
+  const bms = getLS(LS_KEYS.BOOKMARKS, []);
+  const hist = getLS(LS_KEYS.HISTORY, []);
+
+  document.getElementById('kpi-total').textContent = stats.total;
+  document.getElementById('kpi-acc').textContent = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) + '%' : '--%';
+  document.getElementById('kpi-wrong').textContent = Object.keys(wrongMap).length;
+  document.getElementById('kpi-bm').textContent = bms.length;
+
+  // 各科正確率
+  const subjects = ['郵政法', '郵政儲金匯兌法', '簡易人壽保險法', '金融科技知識'];
+  document.getElementById('subject-stats').innerHTML = subjects.map(sub => {
+    const s = stats.bySubject[sub] || { total: 0, correct: 0 };
+    const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+    return `
+      <div style="margin-bottom:12px;">
+        <div class="flex-row space-between" style="font-size:13px; font-weight:600;">
+          <span>${sub}</span>
+          <span style="color:var(--postal);">${s.correct}/${s.total} 題（${pct}%）</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  // 最近紀錄
+  document.getElementById('recent-history').innerHTML = hist.length === 0
+    ? '<p class="muted">尚無模擬考試紀錄</p>'
+    : hist.slice(0, 6).map(h => `
+      <div class="flex-row space-between" style="padding:7px 0; border-bottom:1px solid #F3F4F6; font-size:13px;">
+        <span>${esc(h.date)}</span>
+        <strong style="color:var(--postal);">${h.score} 分（${h.correct}/${h.total}）</strong>
+      </div>
+    `).join('');
+
+  // 錯題本列表
+  const allQ = getAllQuestions();
+  const wrongIds = Object.keys(wrongMap);
+  const wContainer = document.getElementById('wrong-list');
+  if (wrongIds.length === 0) {
+    wContainer.innerHTML = '<div class="muted" style="text-align:center; padding:20px;">🎉 目前沒有錯題，繼續保持！</div>';
+  } else {
+    wContainer.innerHTML = wrongIds.map(id => {
+      const q = allQ.find(x => x.id === id);
+      if (!q) return '';
+      const info = wrongMap[id];
+      return `
+        <div style="border:1px solid #E5E7EB; border-radius:12px; padding:14px; margin-bottom:10px; background:#FAFAFA;">
+          <div class="flex-row space-between" style="margin-bottom:6px;">
+            <div><span class="badge badge-green">${esc(q.subject)}</span> <span class="badge badge-gray">${esc(q.year)}</span></div>
+            <button class="btn btn-outline btn-sm" onclick="removeWrong('${id}')">✔ 已學會移除</button>
+          </div>
+          <div style="font-weight:700; font-size:14.5px; margin-bottom:6px;">${esc(q.question)}</div>
+          <div style="font-size:13px; color:var(--danger); margin-bottom:3px;">您的錯答：${esc(info.wrongText || '未記錄')}</div>
+          <div style="font-size:13px; color:var(--success); font-weight:600; margin-bottom:4px;">正確答案：${esc(q.options[q.answer])}</div>
+          <div class="muted">解析：${esc(q.explanation)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function removeWrong(id) {
+  const w = getLS(LS_KEYS.WRONG, {});
+  delete w[id];
+  setLS(LS_KEYS.WRONG, w);
+  renderDashboard();
+  showToast('已從錯題本移除');
+}
+
+function retryAllWrong() {
+  const w = getLS(LS_KEYS.WRONG, {});
+  if (Object.keys(w).length === 0) {
+    showToast('目前沒有錯題可重測！');
+    return;
+  }
+  switchTab('quiz');
+  startQuiz(true);
+}
+
+function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+function confirmReset() {
+  localStorage.removeItem(LS_KEYS.STATS);
+  localStorage.removeItem(LS_KEYS.WRONG);
+  localStorage.removeItem(LS_KEYS.HISTORY);
+  closeResetModal();
+  renderDashboard();
+  showToast('已清除所有答題與錯題紀錄');
+}
+
+function addCustomQuestion(e) {
+  e.preventDefault();
+  const newQ = {
+    id: 'custom-' + Date.now(),
+    year: document.getElementById('cq-year').value.trim(),
+    subject: document.getElementById('cq-subject').value,
+    question: document.getElementById('cq-q').value.trim(),
+    options: [
+      document.getElementById('cq-opt0').value.trim(),
+      document.getElementById('cq-opt1').value.trim(),
+      document.getElementById('cq-opt2').value.trim(),
+      document.getElementById('cq-opt3').value.trim()
+    ],
+    answer: parseInt(document.getElementById('cq-ans').value, 10),
+    explanation: document.getElementById('cq-exp').value.trim(),
+    lawRef: document.getElementById('cq-ref').value.trim()
+  };
+  const list = getLS(LS_KEYS.CUSTOM_Q, []);
+  list.unshift(newQ);
+  setLS(LS_KEYS.CUSTOM_Q, list);
+  e.target.reset();
+  showToast('✅ 已新增自訂題目至本機題庫！');
+}
+
+function exportJSON() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    customQuestions: getLS(LS_KEYS.CUSTOM_Q, []),
+    bookmarks: getLS(LS_KEYS.BOOKMARKS, []),
+    stats: getLS(LS_KEYS.STATS, { total: 0, correct: 0, bySubject: {} }),
+    wrongMap: getLS(LS_KEYS.WRONG, {})
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `中華郵政考試備份_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('📦 已匯出 JSON 備份檔');
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      let cnt = 0;
+      if (Array.isArray(parsed.customQuestions)) {
+        const cur = getLS(LS_KEYS.CUSTOM_Q, []);
+        setLS(LS_KEYS.CUSTOM_Q, [...parsed.customQuestions, ...cur]);
+        cnt += parsed.customQuestions.length;
+      }
+      if (Array.isArray(parsed.bookmarks)) setLS(LS_KEYS.BOOKMARKS, parsed.bookmarks);
+      showToast(`✅ 匯入完成（新增 ${cnt} 題自訂題目）`);
+      renderDashboard();
+    } catch {
+      showToast('❌ JSON 格式錯誤，請檢查檔案', true);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// 初始化
+window.addEventListener('DOMContentLoaded', () => {
+  renderLaws();
+  renderFintech();
+  renderDashboard();
+});
+</script>
+</body>
+</html>
