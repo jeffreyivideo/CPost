@@ -252,6 +252,18 @@
       background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
       padding: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
+    .modal-box.modal-lg { max-width: 760px; max-height: 90vh; overflow-y: auto; }
+    .law-status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .law-status-pill.ready { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .law-status-pill.pending { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .code-box {
+      background: #111827; color: #E5E7EB; border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      max-height: 240px; overflow: auto; white-space: pre; line-height: 1.5;
+    }
 
     footer {
       text-align: center; padding: 16px; font-size: 12px; color: var(--muted);
@@ -319,19 +331,47 @@
   <!-- ==================== 頁籤一：法規全條文（郵政三法 & 職安法規） ==================== -->
   <section id="tab-laws" class="tab-panel active">
     <div class="card">
+      <!-- 常用快捷標籤 -->
       <div class="sub-tabs" id="law-sub-tabs" style="align-items:center;">
-        <span class="badge badge-gray" style="padding:5px 10px;">郵政三法</span>
-        <button class="sub-tab active" data-law="postal" onclick="selectLaw('postal')">《郵政法》(全49條)</button>
-        <button class="sub-tab" data-law="savings" onclick="selectLaw('savings')">《郵政儲金匯兌法》(全31條)</button>
-        <button class="sub-tab" data-law="insurance" onclick="selectLaw('insurance')">《簡易人壽保險法》(全43條)</button>
-        <span class="badge badge-gold" style="padding:5px 10px; margin-left:4px;">職安法規</span>
-        <button class="sub-tab" data-law="osh" onclick="selectLaw('osh')">《職業安全衛生法》(全條文)</button>
-        <button class="sub-tab" data-law="osh_rules" onclick="selectLaw('osh_rules')">《職安法施行細則》(必考核心)</button>
-        <button class="sub-tab" data-law="osh_mgmt" onclick="selectLaw('osh_mgmt')">《職安衛管理辦法》(必考核心)</button>
+        <span class="badge badge-gray" style="padding:5px 10px;">常用快捷</span>
+        <button class="sub-tab active" data-law="postal" onclick="selectLaw('postal')">《郵政法》</button>
+        <button class="sub-tab" data-law="savings" onclick="selectLaw('savings')">《郵政儲金匯兌法》</button>
+        <button class="sub-tab" data-law="insurance" onclick="selectLaw('insurance')">《簡易人壽保險法》</button>
+        <button class="sub-tab" data-law="osh" onclick="selectLaw('osh')">《職業安全衛生法》</button>
+        <button class="sub-tab" data-law="osh_rules" onclick="selectLaw('osh_rules')">《職安法施行細則》</button>
+        <button class="sub-tab" data-law="osh_mgmt" onclick="selectLaw('osh_mgmt')">《職安衛管理辦法》</button>
+        <button class="btn btn-gold btn-sm" style="margin-left:auto;" onclick="openLawSyncModal()">⚡ 55部全條文同步／匯入</button>
       </div>
+
+      <!-- 55 部完整法規分類與選擇器 -->
+      <div class="grid-2" style="margin-bottom: 12px; background:var(--postal-light); padding:12px; border-radius:12px; border:1px solid var(--postal-border);">
+        <div class="flex-row" style="gap:8px;">
+          <select id="law-cat-filter" onchange="renderLawCatalogSelect()" style="width:auto; min-width:150px; background:#fff;">
+            <option value="ALL">📂 全部分類（共 55 部）</option>
+            <option value="郵政三法">📮 郵政三法（3部）</option>
+            <option value="勞動與職災母法">⚖️ 勞動與職災母法（10部）</option>
+            <option value="職安管理與健康">🏥 職安管理、健康與霸凌（12部）</option>
+            <option value="機械設備與營造">🏗️ 機械設備、營造與起重（11部）</option>
+            <option value="化學品與有害作業">🧪 化學品、溶劑、粉塵與中毒（10部）</option>
+            <option value="特殊作業與設施">⚙️ 特殊作業、高壓與設施（9部）</option>
+          </select>
+          <input type="text" id="law-name-filter" placeholder="篩選法規名稱..." oninput="renderLawCatalogSelect()" style="flex:1; background:#fff;" />
+        </div>
+        <div class="flex-row" style="gap:8px;">
+          <select id="law-catalog-select" onchange="selectLaw(this.value)" style="flex:1; background:#fff; font-weight:600;"></select>
+          <span id="law-loaded-summary" class="badge badge-green" style="white-space:nowrap;">已載入 --/55 部</span>
+        </div>
+      </div>
+
       <div class="flex-row space-between" style="margin-bottom: 12px;">
-        <div id="law-meta" class="muted"></div>
-        <a id="law-official-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 全國法規資料庫</a>
+        <div class="flex-row" style="gap:8px;">
+          <span id="law-status-badge" class="law-status-pill ready">✔ 全條文已載入</span>
+          <div id="law-meta" class="muted"></div>
+        </div>
+        <div class="flex-row" style="gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openLawSyncModal('paste')">📋 貼上更新此法全條文</button>
+          <a id="law-official-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 全國法規資料庫</a>
+        </div>
       </div>
       <div class="grid-2" style="margin-bottom: 12px;">
         <div>
@@ -729,6 +769,69 @@
   </div>
 </div>
 
+<!-- 55部全條文同步／匯入 Modal -->
+<div class="modal-backdrop" id="law-sync-modal">
+  <div class="modal-box modal-lg">
+    <div class="flex-row space-between" style="margin-bottom:12px;">
+      <div class="card-title" style="margin:0;">⚡ 55 部法規全條文同步與匯入中心</div>
+      <button class="btn btn-outline btn-sm" onclick="closeLawSyncModal()">✕ 關閉</button>
+    </div>
+    <div class="sub-tabs" style="margin-bottom:14px;">
+      <button class="sub-tab active" id="sync-tab-py" onclick="switchSyncTab('py')">🐍 一鍵抓取 52 部全條文（推薦）</button>
+      <button class="sub-tab" id="sync-tab-paste" onclick="switchSyncTab('paste')">📋 單部複製貼上解析</button>
+      <button class="sub-tab" id="sync-tab-json" onclick="switchSyncTab('json')">📂 匯入／匯出 laws_full.json</button>
+    </div>
+
+    <!-- 分頁 1：Python 批量同步腳本 -->
+    <div id="sync-panel-py">
+      <p class="muted" style="margin-bottom:10px;">
+        <strong>步驟說明（約 15 秒完成全部 52 部最新官方全條文）：</strong><br>
+        1. 點擊下方「複製 Python 腳本」，存成 <code>fetch_all_laws.py</code> 並在終端機執行 <code>pip install requests beautifulsoup4</code> 與 <code>python fetch_all_laws.py</code>。<br>
+        2. 腳本會自動從全國法規資料庫（law.moj.gov.tw）抓取這 52 部最新一字不漏的全條文，產生 <code>laws_full.json</code>。<br>
+        3. 將 <code>laws_full.json</code> 上傳到您的 GitHub Repository（與 <code>index.html</code> 同一層資料夾），網頁開啟時就會<strong>自動載入全部 55 部全條文</strong>！您也可直接切換至「匯入 JSON」分頁於本機匯入。
+      </p>
+      <div class="flex-row space-between" style="margin-bottom:8px;">
+        <span class="badge badge-green">已內建全部 52 部官方 pcode</span>
+        <button class="btn btn-primary btn-sm" onclick="copyPythonScript()">📋 複製 Python 同步腳本</button>
+      </div>
+      <textarea id="py-script-hidden" style="position:fixed; left:-9999px;"></textarea>
+      <div class="code-box" id="py-script-preview"></div>
+    </div>
+
+    <!-- 分頁 2：單部貼上智慧解析 -->
+    <div id="sync-panel-paste" style="display:none;">
+      <p class="muted" style="margin-bottom:10px;">
+        免安裝任何程式！選擇目標法規 → 點擊右側連結開啟全國法規資料庫「所有條文」頁面 → 按 <code>Ctrl+A</code> 全選、<code>Ctrl+C</code> 複製 → 貼入下方欄位即可自動切分章節與逐條儲存至本機（IndexedDB）。
+      </p>
+      <div class="flex-row" style="margin-bottom:10px;">
+        <select id="paste-target-law" style="flex:1;" onchange="updatePasteLawLink()"></select>
+        <a id="paste-target-link" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 開啟該法規官方頁</a>
+      </div>
+      <textarea id="paste-law-text" rows="8" placeholder="請在此貼上從全國法規資料庫複製的完整條文文字（支援自動辨識第 X 章、第 X 條、第 X-Y 條）..."></textarea>
+      <div class="flex-row space-between" style="margin-top:10px;">
+        <span class="muted" id="paste-preview-info">貼上後點擊解析即可儲存</span>
+        <button class="btn btn-primary" onclick="parseAndSavePastedLaw()">✅ 解析並儲存全條文</button>
+      </div>
+    </div>
+
+    <!-- 分頁 3：匯入／匯出 laws_full.json -->
+    <div id="sync-panel-json" style="display:none;">
+      <p class="muted" style="margin-bottom:12px;">
+        可直接匯入由 Python 腳本產生的 <code>laws_full.json</code> 至瀏覽器 IndexedDB（支援數十 MB 全條文離線閱讀），或將本機已儲存的所有法規匯出成 <code>laws_full.json</code> 上傳至 GitHub Pages。
+      </p>
+      <div class="flex-row" style="gap:10px; margin-bottom:12px;">
+        <label class="btn btn-primary" style="cursor:pointer;">
+          ⬆️ 匯入 laws_full.json
+          <input type="file" accept=".json" style="display:none;" onchange="importLawsFullJson(event)" />
+        </label>
+        <button class="btn btn-outline" onclick="exportLawsFullJson()">⬇️ 匯出 laws_full.json（供上傳 GitHub）</button>
+        <button class="btn btn-outline" onclick="tryFetchGithubLawsJson(true)">🔄 重新讀取同目錄 laws_full.json</button>
+      </div>
+      <div id="sync-json-status" class="muted" style="background:var(--postal-light); padding:10px 12px; border-radius:10px; border:1px solid var(--postal-border);"></div>
+    </div>
+  </div>
+</div>
+
 <div id="toast-box"></div>
 
 <script>
@@ -954,8 +1057,9 @@ const LAWS_DATA = {
   },
   osh_rules: {
     name: '職業安全衛生法施行細則',
-    updated: '民國 115 年 6 月 26 日修正發布（精選中華郵政考試高頻必考核心條文）',
+    updated: '民國 115 年 6 月 26 日修正發布（內建部分條文，請點上方「全條文同步」補齊全 55 條）',
     url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060002',
+    partial: true,
     articles: [
       { num: '2', ch: '第一章 總則', text: '本法所稱自營作業者，指獨立從事勞動或技藝工作，獲致報酬，且未僱用有酬人員幫同工作者。\n本法所稱其他受工作場所負責人指揮或監督從事勞動之人員，指與事業單位無僱傭關係，於其工作場所從事勞動或以學習技能、接受職業訓練為目的從事勞動之工作者。' },
       { num: '8', ch: '第一章 總則', text: '本法第五條第一項所稱合理可行範圍，指依本法及有關安全衛生法令、指引、實務規範或一般社會通念，雇主明知或可得而知勞工所從事之工作，有致其生命、身體及健康受危害之虞，並可採取必要之預防設備或措施者。\n本法第五條第二項及第二十六條第一項所稱風險評估，指辨識、分析及評量風險之程序。' },
@@ -976,8 +1080,9 @@ const LAWS_DATA = {
   },
   osh_mgmt: {
     name: '職業安全衛生管理辦法',
-    updated: '民國 115 年 6 月 29 日修正發布（精選中華郵政考試高頻必考核心條文）',
-    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060003',
+    updated: '民國 115 年 6 月 29 日修正發布（內建部分條文，請點上方「全條文同步」補齊全 90 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027',
+    partial: true,
     articles: [
       { num: '2', ch: '第一章 總則', text: '本辦法之事業，依危害風險之不同區分如下：\n一、第一類事業：具顯著風險者（如營造業、製造業、運輸及倉儲業等）。\n二、第二類事業：具中度風險者（如郵政及快遞業、批發零售業、醫療保健業等，依最新附表分類）。\n三、第三類事業：具低度風險者（如金融保險業、資訊業、一般辦公服務業等）。' },
       { num: '2-1', ch: '第二章 組織與人員', text: '事業單位應依其事業規模、性質，設置安全衛生組織及人員：\n一、第一類事業勞工人數在一百人以上者，應設直接隸屬雇主之專責一級管理單位。\n二、第二類事業勞工人數在三百人以上者，應設直接隸屬雇主之一級管理單位。' },
@@ -993,8 +1098,249 @@ const LAWS_DATA = {
       { num: '79', ch: '第四章 自動檢查', text: '雇主依第十三條至第六十三條規定實施之自動檢查，應訂定自動檢查計畫，並使勞工切實執行。' },
       { num: '80', ch: '第四章 自動檢查', text: '雇主依第十三條至第四十九條規定實施之定期檢查、重點檢查應記錄下列事項，並保存三年：\n一、檢查年月日。\n二、檢查方法。\n三、檢查部分。\n四、檢查結果。\n五、實施檢查者之姓名。\n六、依檢查結果應採取改善措施之內容。' }
     ]
+  },
+  female_night: {
+    name: '事業單位僱用女性勞工夜間工作場所必要之安全衛生設施標準',
+    updated: '民國 104 年 3 月 31 日修正發布（全 10 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030011',
+    articles: [
+      { num: '1', ch: '全文', text: '本標準依勞動基準法第四十九條第二項規定訂定之。' },
+      { num: '2', ch: '全文', text: '雇主對於工作場所之通道、地板、階梯等，應保持不致使勞工跌倒、滑倒、踩傷等之安全狀態，或採取必要之預防措施。' },
+      { num: '3', ch: '全文', text: '雇主於工作場所設置之安全門及安全梯，夜間工作時間內不得上鎖，其通道不得堆置物品。' },
+      { num: '4', ch: '全文', text: '雇主對於工作場所之出入口、樓梯、通道、安全門、安全梯、廁所及停車場等夜間工作可能前往之場所，應有適當之照明。' },
+      { num: '5', ch: '全文', text: '雇主應於工作場所設置停電或平常照明系統失效時使用之緊急照明系統。' },
+      { num: '6', ch: '全文', text: '雇主對於工作場所主要人行道及有關安全門、安全梯，應有夜間足以辨識之明顯標示。' },
+      { num: '7', ch: '全文', text: '雇主對於工作場所應使空氣充分流通，必要時，應以機械通風設備換氣。' },
+      { num: '8', ch: '全文', text: '雇主應於工作場所提供保全、守衛或電子監視裝備等必要之安全措施及設備。' },
+      { num: '9', ch: '全文', text: '勞工非於雇主所能支配、管理之工作場所工作者，雇主應事前執行危害辨識、告知勞工工作環境危害因素及制定防護措施，並對勞工施以安全衛生教育及訓練。必要時，應提供個人防護設施。' },
+      { num: '10', ch: '全文', text: '本標準自發布日施行。' }
+    ]
+  },
+  maternity_ban: {
+    name: '妊娠與分娩後女性及未滿十八歲勞工禁止從事危險性或有害性工作認定標準',
+    updated: '民國 114 年 11 月 20 日修正發布（全 5 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060032',
+    articles: [
+      { num: '1', ch: '全文', text: '本標準依職業安全衛生法（以下簡稱本法）第二十九條第二項及第三十條第四項規定訂定之。' },
+      { num: '2', ch: '全文', text: '本法第二十九條第一項所定危險性或有害性工作之認定標準如附表一。\n未滿十五歲者，不得從事本法第二十九條第一項所定危險性或有害性工作。' },
+      { num: '3', ch: '全文', text: '本法第三十條第一項所定危險性或有害性工作之認定標準如附表二。' },
+      { num: '4', ch: '全文', text: '本法第三十條第二項所定危險性或有害性工作之認定標準如附表三。' },
+      { num: '5', ch: '全文', text: '本標準自中華民國一百零三年七月三日施行。\n本標準修正條文，除中華民國一百十四年十一月二十日修正發布之第二條附表一工作別五，自一百十六年一月一日施行外，自發布日施行。' }
+    ]
+  },
+  heavy_labor: {
+    name: '重體力勞動作業勞工保護措施標準',
+    updated: '民國 103 年 6 月 30 日修正發布（全 8 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060016',
+    articles: [
+      { num: '1', ch: '全文', text: '本標準依職業安全衛生法第十九條規定訂定之。' },
+      { num: '2', ch: '全文', text: '本標準所定重體力勞動作業，指下列作業：\n一、以人力搬運或揹負重量在四十公斤以上物體之作業。\n二、以站立姿勢從事伐木作業。\n三、以手工具或動力手工具從事鑽岩、挖掘等作業。\n四、坑內人力搬運作業。\n五、從事薄板壓延加工，其重量在二十公斤以上之人力搬運作業及壓延後之人力剝離作業。\n六、以四點五公斤以上之鎚及動力手工具從事敲擊等作業。\n七、站立以鏟或其他器皿裝盛五公斤以上物體做投入與出料或類似之作業。\n八、站立以金屬棒從事熔融金屬熔液之攪拌、除渣作業。\n九、站立以壓床或氣鎚等從事十公斤以上物體之鍛造加工作業，且鍛造物必須以人力固定搬運者。\n十、鑄造時雙人以器皿裝盛熔液其總重量在八十公斤以上或單人搯金屬熔液之澆鑄作業。\n十一、以人力拌合混凝土之作業。\n十二、以人工拉力達四十公斤以上之纜索拉線作業。\n十三、其他中央主管機關指定之作業。' },
+      { num: '3', ch: '全文', text: '雇主使勞工從事重體力勞動作業時，應考慮勞工之體能負荷情形，減少工作時間給予充分休息，休息時間每小時不得少於二十分鐘。' },
+      { num: '4', ch: '全文', text: '雇主僱用勞工從事重體力勞動作業時，應依勞工健康保護規則之規定，實施勞工健康檢查及管理。' },
+      { num: '5', ch: '全文', text: '雇主使勞工從事重體力勞動作業時，應充分供應飲用水及食鹽，並採取必要措施指導勞工避免重體力勞動之危害。' },
+      { num: '6', ch: '全文', text: '雇主使勞工從事重體力勞動作業時，應致力於作業方法之改善、作業頻率之減低、搬運距離之縮短、搬運物體重量之減少及適當搬運速度之調整，並儘量以機械代替人力。' },
+      { num: '7', ch: '全文', text: '雇主原訂重體力勞動作業勞工保護措施標準，優於本標準者，從其規定。' },
+      { num: '8', ch: '全文', text: '本標準自中華民國一百零三年七月三日施行。' }
+    ]
+  },
+  elevated_work: {
+    name: '高架作業勞工保護措施標準',
+    updated: '民國 103 年 6 月 25 日修正發布（全 9 條）',
+    url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060029',
+    articles: [
+      { num: '1', ch: '全文', text: '本標準依職業安全衛生法第十九條規定訂定之。' },
+      { num: '2', ch: '全文', text: '本標準適用於從事高架作業之有關事業。' },
+      { num: '3', ch: '全文', text: '本標準所稱高架作業，係指雇主使勞工從事之下列作業：\n一、未設置平台、護欄等設備而已採取必要安全措施，其高度在二公尺以上者。\n二、已依規定設置平台、護欄等設備，並採取防止墜落之必要安全措施，其高度在五公尺以上者。\n前項高度之計算方式依下列規定：\n一、露天作業場所，自勞工站立位置，半徑三公尺範圍內最低點之地面或水面起至勞工立足點平面間之垂直距離。\n二、室內作業或儲槽等場所，自勞工站立位置與地板間之垂直距離。' },
+      { num: '4', ch: '全文', text: '雇主使勞工從事高架作業時，應減少工作時間，每連續作業二小時，應給予作業勞工下列休息時間：\n一、高度在二公尺以上未滿五公尺者，至少有二十分鐘休息。\n二、高度在五公尺以上未滿二十公尺者，至少有二十五分鐘休息。\n三、高度在二十公尺以上者，至少有三十五分鐘休息。' },
+      { num: '5', ch: '全文', text: '前條所定休息時間，雇主因搶修或其他特殊情形，無法依前條規定辦理時，得調整之。但仍應縮短工作時間，並於作業後給予適當之休息。' },
+      { num: '6', ch: '全文', text: '雇主應使作業勞工於安全設施良好之地面或平台等處所休息。' },
+      { num: '7', ch: '全文', text: '雇主僱用勞工從事高架作業時，應依勞工健康保護規則之規定，實施勞工健康檢查及管理。' },
+      { num: '8', ch: '全文', text: '勞工有下列情事之一者，雇主不得使其從事高架作業：\n一、酒醉或有酒醉之虞者。\n二、身體虛弱，經醫師診斷認為身體狀況不良者。\n三、情緒不穩定，有安全顧慮者。\n四、勞工自覺不適從事工作者。\n五、其他經主管人員認定者。' },
+      { num: '9', ch: '全文', text: '本標準自中華民國一百零三年七月三日施行。' }
+    ]
   }
 };
+
+/* ============================================================================
+   1-B. 55 部完整法規目錄（郵政三法 3 部 + 職安與勞動法規 52 部，全數核對官方 pcode）
+   ============================================================================ */
+const LAW_CATALOG = [
+  // 郵政三法 (3)
+  { key: 'postal', pcode: 'K0050001', cat: '郵政三法', name: '郵政法' },
+  { key: 'savings', pcode: 'K0050003', cat: '郵政三法', name: '郵政儲金匯兌法' },
+  { key: 'insurance', pcode: 'K0050004', cat: '郵政三法', name: '簡易人壽保險法' },
+
+  // 勞動與職災母法 (10)
+  { key: 'osh', pcode: 'N0060001', cat: '勞動與職災母法', name: '職業安全衛生法' },
+  { key: 'osh_rules', pcode: 'N0060002', cat: '勞動與職災母法', name: '職業安全衛生法施行細則' },
+  { key: 'lsa', pcode: 'N0030001', cat: '勞動與職災母法', name: '勞動基準法' },
+  { key: 'lsa_rules', pcode: 'N0030002', cat: '勞動與職災母法', name: '勞動基準法施行細則' },
+  { key: 'lia', pcode: 'N0070001', cat: '勞動與職災母法', name: '勞動檢查法' },
+  { key: 'lia_rules', pcode: 'N0070004', cat: '勞動與職災母法', name: '勞動檢查法施行細則' },
+  { key: 'loipa', pcode: 'N0050031', cat: '勞動與職災母法', name: '勞工職業災害保險及保護法' },
+  { key: 'loipa_rules', pcode: 'N0050039', cat: '勞動與職災母法', name: '勞工職業災害保險及保護法施行細則' },
+  { key: 'geea', pcode: 'N0030014', cat: '勞動與職災母法', name: '性別平等工作法' },
+  { key: 'geea_rules', pcode: 'N0030015', cat: '勞動與職災母法', name: '性別平等工作法施行細則' },
+
+  // 職安管理、健康與霸凌 (12)
+  { key: 'osh_mgmt', pcode: 'N0060027', cat: '職安管理與健康', name: '職業安全衛生管理辦法' },
+  { key: 'osh_edu', pcode: 'N0060010', cat: '職安管理與健康', name: '職業安全衛生教育訓練規則' },
+  { key: 'osh_signs', pcode: 'N0060023', cat: '職安管理與健康', name: '職業安全衛生標示設置準則' },
+  { key: 'health_prot', pcode: 'N0060022', cat: '職安管理與健康', name: '勞工健康保護規則' },
+  { key: 'health_inst', pcode: 'N0060087', cat: '職安管理與健康', name: '勞工健康服務專業機構管理規則' },
+  { key: 'leave_rules', pcode: 'N0030006', cat: '職安管理與健康', name: '勞工請假規則' },
+  { key: 'female_night', pcode: 'N0030011', cat: '職安管理與健康', name: '事業單位僱用女性勞工夜間工作場所必要之安全衛生設施標準' },
+  { key: 'maternity_prot', pcode: 'N0060065', cat: '職安管理與健康', name: '女性勞工母性健康保護實施辦法' },
+  { key: 'maternity_ban', pcode: 'N0060032', cat: '職安管理與健康', name: '妊娠與分娩後女性及未滿十八歲勞工禁止從事危險性或有害性工作認定標準' },
+  { key: 'bully_prev', pcode: 'N0060085', cat: '職安管理與健康', name: '職場霸凌防治措施準則' },
+  { key: 'bully_boss', pcode: 'N0060086', cat: '職安管理與健康', name: '地方主管機關受理最高負責人職場霸凌事件申訴處理辦法' },
+  { key: 'pest_ctrl', pcode: 'O0060011', cat: '職安管理與健康', name: '病媒防治業管理辦法' },
+
+  // 機械設備、營造與起重 (11)
+  { key: 'osh_fac', pcode: 'N0060009', cat: '機械設備與營造', name: '職業安全衛生設施規則' },
+  { key: 'const_std', pcode: 'N0060014', cat: '機械設備與營造', name: '營造安全衛生設施標準' },
+  { key: 'eng_design', pcode: 'N0060088', cat: '機械設備與營造', name: '工程安全設計及整體工程統合管理辦法' },
+  { key: 'haz_wp', pcode: 'N0070019', cat: '機械設備與營造', name: '危險性工作場所審查及檢查辦法' },
+  { key: 'haz_mach', pcode: 'N0060039', cat: '機械設備與營造', name: '危險性機械及設備安全檢查規則' },
+  { key: 'crane_rules', pcode: 'N0060013', cat: '機械設備與營造', name: '起重升降機具安全規則' },
+  { key: 'gondola_std', pcode: 'N0070023', cat: '機械設備與營造', name: '吊籠安全檢查構造標準' },
+  { key: 'mach_std', pcode: 'N0060034', cat: '機械設備與營造', name: '機械設備器具安全標準' },
+  { key: 'mach_reg', pcode: 'N0060056', cat: '機械設備與營造', name: '機械設備器具安全資訊申報登錄辦法' },
+  { key: 'mach_sup', pcode: 'N0060063', cat: '機械設備與營造', name: '機械設備器具監督管理辦法' },
+  { key: 'mach_type', pcode: 'N0060062', cat: '機械設備與營造', name: '機械類產品型式驗證實施及監督管理辦法' },
+
+  // 化學品、溶劑、粉塵與中毒 (10)
+  { key: 'pel_std', pcode: 'N0060004', cat: '化學品與有害作業', name: '勞工作業場所容許暴露標準' },
+  { key: 'env_mon', pcode: 'N0060033', cat: '化學品與有害作業', name: '勞工作業環境監測實施辦法' },
+  { key: 'ghs_rules', pcode: 'N0060054', cat: '化學品與有害作業', name: '危害性化學品標示及通識規則' },
+  { key: 'ccb_mgmt', pcode: 'N0060070', cat: '化學品與有害作業', name: '危害性化學品評估及分級管理辦法' },
+  { key: 'new_chem', pcode: 'N0060069', cat: '化學品與有害作業', name: '新化學物質登記管理辦法' },
+  { key: 'org_solv', pcode: 'N0060017', cat: '化學品與有害作業', name: '有機溶劑中毒預防規則' },
+  { key: 'spec_chem', pcode: 'N0060015', cat: '化學品與有害作業', name: '特定化學物質危害預防標準' },
+  { key: 'dust_std', pcode: 'N0060021', cat: '化學品與有害作業', name: '粉塵危害預防標準' },
+  { key: 'lead_rules', pcode: 'N0060018', cat: '化學品與有害作業', name: '鉛中毒預防規則' },
+  { key: 'tetra_lead', pcode: 'N0060019', cat: '化學品與有害作業', name: '四烷基鉛中毒預防規則' },
+
+  // 特殊作業、高壓與設施 (9)
+  { key: 'anoxia_rules', pcode: 'N0060020', cat: '特殊作業與設施', name: '缺氧症預防規則' },
+  { key: 'robot_std', pcode: 'N0060025', cat: '特殊作業與設施', name: '工業用機器人危害預防標準' },
+  { key: 'abn_press', pcode: 'N0060026', cat: '特殊作業與設施', name: '異常氣壓危害預防標準' },
+  { key: 'prec_eye', pcode: 'N0060012', cat: '特殊作業與設施', name: '精密作業勞工視機能保護設施標準' },
+  { key: 'heavy_labor', pcode: 'N0060016', cat: '特殊作業與設施', name: '重體力勞動作業勞工保護措施標準' },
+  { key: 'elevated_work', pcode: 'N0060029', cat: '特殊作業與設施', name: '高架作業勞工保護措施標準' },
+  { key: 'high_temp', pcode: 'N0060007', cat: '特殊作業與設施', name: '高溫作業勞工作息時間標準' },
+  { key: 'boiler_rules', pcode: 'N0060011', cat: '特殊作業與設施', name: '鍋爐及壓力容器安全規則' },
+  { key: 'hpg_rules', pcode: 'N0060030', cat: '特殊作業與設施', name: '高壓氣體勞工安全規則' }
+];
+
+// 自動將尚未有內建條文的法規註冊至 LAWS_DATA
+LAW_CATALOG.forEach(item => {
+  if (!LAWS_DATA[item.key]) {
+    LAWS_DATA[item.key] = {
+      name: item.name,
+      pcode: item.pcode,
+      updated: '尚未匯入全條文（請點「⚡ 55部全條文同步／匯入」載入官方全條文）',
+      url: `https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=${item.pcode}`,
+      articles: []
+    };
+  } else {
+    LAWS_DATA[item.key].pcode = item.pcode;
+    LAWS_DATA[item.key].url = `https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=${item.pcode}`;
+  }
+});
+
+/* ============================================================================
+   1-C. IndexedDB 大容量全條文儲存與自動載入（支援 laws_full.json）
+   ============================================================================ */
+const IDB_NAME = 'PostExamFullLawsDB';
+const IDB_STORE = 'laws';
+
+function openLawsDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveLawToIDB(lawKey, record) {
+  const db = await openLawsDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put({ key: lawKey, ...record });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function loadAllLawsFromIDB() {
+  try {
+    const db = await openLawsDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return [];
+  }
+}
+
+function applyImportedLawsMap(mapObj) {
+  let count = 0;
+  Object.keys(mapObj || {}).forEach(k => {
+    const incoming = mapObj[k];
+    // 支援以 key 或 pcode 對應
+    const catItem = LAW_CATALOG.find(c => c.key === k || c.pcode === k);
+    const targetKey = catItem ? catItem.key : k;
+    if (LAWS_DATA[targetKey] && Array.isArray(incoming.articles) && incoming.articles.length > 0) {
+      LAWS_DATA[targetKey].articles = incoming.articles;
+      LAWS_DATA[targetKey].updated = incoming.updated || `官方全條文（共 ${incoming.articles.length} 條）`;
+      LAWS_DATA[targetKey].partial = false;
+      count++;
+    }
+  });
+  return count;
+}
+
+async function tryFetchGithubLawsJson(manual = false) {
+  try {
+    const res = await fetch('./laws_full.json?v=' + Date.now());
+    if (!res.ok) {
+      if (manual) showToast('同目錄尚未找到 laws_full.json（請先執行 Python 腳本並上傳至 GitHub）', true);
+      return 0;
+    }
+    const json = await res.json();
+    const mapObj = json.laws || json;
+    const count = applyImportedLawsMap(mapObj);
+    if (count > 0) {
+      // 同步寫入 IndexedDB 供離線使用
+      for (const k of Object.keys(mapObj)) {
+        const catItem = LAW_CATALOG.find(c => c.key === k || c.pcode === k);
+        if (catItem && Array.isArray(mapObj[k].articles) && mapObj[k].articles.length > 0) {
+          await saveLawToIDB(catItem.key, {
+            updated: mapObj[k].updated || `官方全條文（共 ${mapObj[k].articles.length} 條）`,
+            articles: mapObj[k].articles
+          });
+        }
+      }
+      renderLawCatalogSelect();
+      renderLaws();
+      if (manual) showToast(`✅ 已從 laws_full.json 載入 ${count} 部全條文！`);
+    }
+    return count;
+  } catch {
+    if (manual) showToast('無法讀取同目錄 laws_full.json', true);
+    return 0;
+  }
+}
 
 /* ============================================================================
    2. 金融科技知識重點筆記（8 大高頻模組）
@@ -1434,11 +1780,49 @@ function switchTab(tabId) {
 const CLOZE_REGEX = /(交通部|金融監督管理委員會|中央銀行|行政院|財政部|勞動部|中央主管機關|勞動檢查機構|新臺幣[一二三四五六七八九十百千萬億]+元(?:以上[一二三四五六七八九十百千萬億]+元以下)?|百分之[一二三四五六七八九十百]+|[一二三四五六七八九十百千萬]+(?:年以內|年間|年以上|年|個月前|個月內|個月|小時內|小時|日內|日|人以上|歲|公克|公尺|倍|戶|次|分之[一二三四五六七八九十]+))/g;
 
 function selectLaw(lawKey) {
+  if (!LAWS_DATA[lawKey]) return;
   appState.activeLaw = lawKey;
   document.querySelectorAll('#law-sub-tabs .sub-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.law === lawKey);
   });
+  const sel = document.getElementById('law-catalog-select');
+  if (sel && sel.value !== lawKey) sel.value = lawKey;
   renderLaws();
+}
+
+function renderLawCatalogSelect() {
+  const cat = document.getElementById('law-cat-filter').value;
+  const kw = document.getElementById('law-name-filter').value.trim().toLowerCase();
+  const sel = document.getElementById('law-catalog-select');
+
+  let loadedFull = 0;
+  LAW_CATALOG.forEach(c => {
+    const d = LAWS_DATA[c.key];
+    if (d && d.articles.length > 0 && !d.partial) loadedFull++;
+  });
+  document.getElementById('law-loaded-summary').textContent = `全條文就緒 ${loadedFull}/${LAW_CATALOG.length} 部`;
+
+  const filtered = LAW_CATALOG.filter(c => {
+    if (cat !== 'ALL' && c.cat !== cat) return false;
+    if (kw && !c.name.toLowerCase().includes(kw) && !c.pcode.toLowerCase().includes(kw)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    sel.innerHTML = '<option value="">查無符合之法規</option>';
+    return;
+  }
+
+  sel.innerHTML = filtered.map(c => {
+    const d = LAWS_DATA[c.key];
+    const cnt = d ? d.articles.length : 0;
+    const tag = cnt === 0 ? '⏳ 待匯入' : (d.partial ? `⚠️ 部分 ${cnt}條` : `✅ 全 ${cnt}條`);
+    return `<option value="${c.key}" ${c.key === appState.activeLaw ? 'selected' : ''}>[${c.cat}] ${c.name}（${tag}）</option>`;
+  }).join('');
+
+  if (!filtered.some(c => c.key === appState.activeLaw)) {
+    selectLaw(filtered[0].key);
+  }
 }
 
 function toggleClozeMode() {
@@ -1485,13 +1869,44 @@ function renderLaws(jumpTargetId = '') {
   const kw = document.getElementById('law-search').value.trim();
   const bms = getLS(LS_KEYS.BOOKMARKS, []);
 
-  document.getElementById('law-meta').textContent = `最新修正：${law.updated}`;
+  const statusEl = document.getElementById('law-status-badge');
+  if (law.articles.length === 0) {
+    statusEl.className = 'law-status-pill pending';
+    statusEl.textContent = '⏳ 尚未匯入全條文';
+  } else if (law.partial) {
+    statusEl.className = 'law-status-pill pending';
+    statusEl.textContent = `⚠️ 目前為部分條文（${law.articles.length} 條）`;
+  } else {
+    statusEl.className = 'law-status-pill ready';
+    statusEl.textContent = `✔ 全條文已載入（共 ${law.articles.length} 條）`;
+  }
+
+  document.getElementById('law-meta').textContent = `${law.name} ｜ ${law.updated}`;
   document.getElementById('law-official-link').href = law.url;
 
   // 更新條號快速跳轉選單
   const jumpSel = document.getElementById('law-jump');
   jumpSel.innerHTML = '<option value="">快速跳轉至條號...</option>' +
     law.articles.map(a => `<option value="art-${appState.activeLaw}-${a.num}">第 ${a.num} 條</option>`).join('');
+
+  const container = document.getElementById('law-content');
+  if (law.articles.length === 0) {
+    container.innerHTML = `
+      <div class="card" style="text-align:center; padding:34px 20px;">
+        <div style="font-size:32px; margin-bottom:8px;">📚</div>
+        <div class="card-title" style="margin-bottom:6px;">《${esc(law.name)}》尚未匯入全條文</div>
+        <p class="muted" style="max-width:560px; margin:0 auto 16px;">
+          本法規已完成官方 <code>pcode: ${esc(law.pcode || '')}</code> 註冊。為確保 52 部法規一字不漏且為全國法規資料庫最新版本，請選擇以下任一方式快速載入全條文：
+        </p>
+        <div class="flex-row" style="justify-content:center; gap:10px;">
+          <button class="btn btn-primary" onclick="openLawSyncModal('py')">🐍 一鍵批量抓取全部 52 部（15秒）</button>
+          <button class="btn btn-gold" onclick="openLawSyncModal('paste')">📋 立即複製貼上本部全條文</button>
+          <a href="${esc(law.url)}" target="_blank" rel="noopener" class="btn btn-outline">🔗 開啟全國法規資料庫</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
 
   const filtered = law.articles.filter(a => {
     const key = `${appState.activeLaw}:${a.num}`;
@@ -1500,7 +1915,6 @@ function renderLaws(jumpTargetId = '') {
     return true;
   });
 
-  const container = document.getElementById('law-content');
   if (filtered.length === 0) {
     container.innerHTML = '<div class="card muted" style="text-align:center; padding:30px;">查無符合條件之法條，請調整搜尋關鍵字或篩選條件。</div>';
     return;
@@ -1552,6 +1966,246 @@ function jumpFromQuizToLaw(lawRef) {
   switchTab('laws');
   selectLaw(lawKey);
   setTimeout(() => jumpToArticle(`art-${lawKey}-${num}`), 120);
+}
+
+/* ============================================================================
+   6-B. 55 部全條文同步／智慧貼上解析／Python 批量抓取腳本
+   ============================================================================ */
+function buildPythonFetchScript() {
+  const oshList = LAW_CATALOG.filter(c => c.cat !== '郵政三法').map(c => `    ("${c.key}", "${c.pcode}", "${c.name}"),`).join('\n');
+  return `# -*- coding: utf-8 -*-
+"""
+中華郵政職安考試：自動從全國法規資料庫抓取 52 部法規最新全條文
+執行方式：
+  pip install requests beautifulsoup4
+  python fetch_all_laws.py
+完成後將產生的 laws_full.json 上傳至 GitHub（與 index.html 同目錄），或直接於網頁匯入！
+"""
+import json, re, time
+import requests
+from bs4 import BeautifulSoup
+
+LAWS = [
+${oshList}
+]
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0"}
+
+def fetch_law(pcode):
+    url = f"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode={pcode}"
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.encoding = "utf-8"
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    # 取得修正日期
+    updated = "全國法規資料庫同步"
+    for tr in soup.select("table tr"):
+        th = tr.find("th")
+        td = tr.find("td")
+        if th and td and ("修正日期" in th.get_text() or "發布日期" in th.get_text()):
+            updated = td.get_text(strip=True) + "（全國法規資料庫全條文）"
+            break
+
+    articles = []
+    cur_ch = "全文"
+    for row in soup.select(".law-reg-content .h3, .law-reg-content .row"):
+        if "h3" in row.get("class", []):
+            cur_ch = row.get_text(" ", strip=True)
+            continue
+        no_el = row.select_one(".col-no")
+        data_el = row.select_one(".col-data")
+        if not no_el or not data_el:
+            continue
+        no_txt = no_el.get_text(strip=True)
+        m = re.search(r"第\\s*([0-9\\-]+)\\s*條", no_txt)
+        num = m.group(1) if m else no_txt.replace("第", "").replace("條", "").strip()
+        lines = [ln.get_text(" ", strip=True) for ln in data_el.select(".line-0000, .line-0004, .line-0006, .line-0008, div") if ln.get_text(strip=True)]
+        text = "\\n".join(dict.fromkeys(lines)) if lines else data_el.get_text("\\n", strip=True)
+        if num and text:
+            articles.append({"num": num, "ch": cur_ch, "text": text})
+    return updated, articles
+
+def main():
+    output = {"generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"), "laws": {}}
+    for idx, (key, pcode, name) in enumerate(LAWS, 1):
+        try:
+            updated, articles = fetch_law(pcode)
+            output["laws"][key] = {"name": name, "pcode": pcode, "updated": updated, "articles": articles}
+            print(f"[{idx:02d}/{len(LAWS)}] OK {name} ({pcode}) -> {len(articles)} 條")
+        except Exception as e:
+            print(f"[{idx:02d}/{len(LAWS)}] FAIL {name} ({pcode}): {e}")
+        time.sleep(0.3)
+
+    with open("laws_full.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print("\\n🎉 已成功產生 laws_full.json！請上傳至 GitHub 與 index.html 同目錄。")
+
+if __name__ == "__main__":
+    main()
+`;
+}
+
+function openLawSyncModal(defaultTab = 'py') {
+  const pyCode = buildPythonFetchScript();
+  document.getElementById('py-script-preview').textContent = pyCode;
+  document.getElementById('py-script-hidden').value = pyCode;
+
+  const sel = document.getElementById('paste-target-law');
+  sel.innerHTML = LAW_CATALOG.map(c =>
+    `<option value="${c.key}" ${c.key === appState.activeLaw ? 'selected' : ''}>[${c.cat}] ${c.name} (${c.pcode})</option>`
+  ).join('');
+  updatePasteLawLink();
+  updateSyncJsonStatus();
+  switchSyncTab(defaultTab);
+  document.getElementById('law-sync-modal').classList.add('open');
+}
+
+function closeLawSyncModal() {
+  document.getElementById('law-sync-modal').classList.remove('open');
+}
+
+function switchSyncTab(tab) {
+  ['py', 'paste', 'json'].forEach(t => {
+    document.getElementById('sync-panel-' + t).style.display = (t === tab) ? 'block' : 'none';
+    document.getElementById('sync-tab-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+function updatePasteLawLink() {
+  const k = document.getElementById('paste-target-law').value;
+  const law = LAWS_DATA[k];
+  if (law) document.getElementById('paste-target-link').href = law.url;
+}
+
+function copyPythonScript() {
+  const ta = document.getElementById('py-script-hidden');
+  ta.select();
+  ta.setSelectionRange(0, 999999);
+  document.execCommand('copy');
+  showToast('📋 已複製 Python 同步腳本！存為 fetch_all_laws.py 執行即可。');
+}
+
+function parseRawLawText(rawText) {
+  const lines = rawText.replace(/\r/g, '').split('\n').map(l => l.trim());
+  const articles = [];
+  let curCh = '全文';
+  let curArt = null;
+
+  const chRe = /^(第\s*[一二三四五六七八九十百]+\s*[編章節款].*)$/;
+  const artRe = /^第\s*([0-9]+(?:-[0-9]+)?|[一二三四五六七八九十百千]+(?:之[一二三四五六七八九十]+)?)\s*條(?:\s*(.*))?$/;
+
+  for (const line of lines) {
+    if (!line) continue;
+    // 略過全國法規資料庫常見雜訊行
+    if (/^(所有條文|編章節|條號查詢|條文檢索|沿革|法規名稱|修正日期|發布日期|法規類別|附檔|本條文有附件|※)/.test(line)) continue;
+
+    const mCh = line.match(chRe);
+    if (mCh && line.length <= 36 && !line.includes('條')) {
+      curCh = mCh[1].replace(/\s+/g, ' ');
+      continue;
+    }
+
+    const mArt = line.match(artRe);
+    if (mArt) {
+      if (curArt && curArt.text.trim()) articles.push(curArt);
+      const num = mArt[1].replace(/\s+/g, '');
+      const rest = (mArt[2] || '').trim();
+      curArt = { num, ch: curCh, text: rest };
+    } else if (curArt) {
+      curArt.text += (curArt.text ? '\n' : '') + line;
+    }
+  }
+  if (curArt && curArt.text.trim()) articles.push(curArt);
+  return articles;
+}
+
+async function parseAndSavePastedLaw() {
+  const key = document.getElementById('paste-target-law').value;
+  const raw = document.getElementById('paste-law-text').value.trim();
+  if (!raw) {
+    showToast('請先貼上法規全文內容！', true);
+    return;
+  }
+  const articles = parseRawLawText(raw);
+  if (articles.length === 0) {
+    showToast('未能辨識出「第 X 條」格式，請確認已複製法規所有條文頁面。', true);
+    return;
+  }
+  const updated = `手動同步全條文（共 ${articles.length} 條，更新於 ${new Date().toLocaleDateString('zh-TW')}）`;
+  LAWS_DATA[key].articles = articles;
+  LAWS_DATA[key].updated = updated;
+  LAWS_DATA[key].partial = false;
+  await saveLawToIDB(key, { updated, articles });
+
+  document.getElementById('paste-law-text').value = '';
+  renderLawCatalogSelect();
+  selectLaw(key);
+  updateSyncJsonStatus();
+  closeLawSyncModal();
+  showToast(`✅ 成功解析並儲存《${LAWS_DATA[key].name}》共 ${articles.length} 條！`);
+}
+
+function updateSyncJsonStatus() {
+  let full = 0, totalArt = 0;
+  LAW_CATALOG.forEach(c => {
+    const d = LAWS_DATA[c.key];
+    if (d && d.articles.length > 0 && !d.partial) full++;
+    if (d) totalArt += d.articles.length;
+  });
+  const el = document.getElementById('sync-json-status');
+  if (el) {
+    el.innerHTML = `目前系統已就緒 <strong>${full} / ${LAW_CATALOG.length}</strong> 部全條文法規，累計收錄 <strong>${totalArt.toLocaleString()}</strong> 條法條。`;
+  }
+}
+
+async function importLawsFullJson(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      const mapObj = parsed.laws || parsed;
+      const count = applyImportedLawsMap(mapObj);
+      if (count === 0) {
+        showToast('未找到可匯入的法規資料，請確認 JSON 格式。', true);
+        return;
+      }
+      for (const k of Object.keys(mapObj)) {
+        const catItem = LAW_CATALOG.find(c => c.key === k || c.pcode === k);
+        if (catItem && Array.isArray(mapObj[k].articles) && mapObj[k].articles.length > 0) {
+          await saveLawToIDB(catItem.key, {
+            updated: mapObj[k].updated || `官方全條文（共 ${mapObj[k].articles.length} 條）`,
+            articles: mapObj[k].articles
+          });
+        }
+      }
+      renderLawCatalogSelect();
+      renderLaws();
+      updateSyncJsonStatus();
+      showToast(`✅ 成功匯入 ${count} 部全條文法規至本機！`);
+    } catch {
+      showToast('❌ JSON 檔案格式錯誤', true);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function exportLawsFullJson() {
+  const payload = { generatedAt: new Date().toISOString(), laws: {} };
+  LAW_CATALOG.forEach(c => {
+    const d = LAWS_DATA[c.key];
+    if (d && d.articles.length > 0) {
+      payload.laws[c.key] = { name: d.name, pcode: c.pcode, updated: d.updated, articles: d.articles };
+    }
+  });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'laws_full.json';
+  a.click();
+  showToast('📦 已匯出 laws_full.json！上傳至 GitHub 同目錄即可全裝置自動載入。');
 }
 
 /* ============================================================================
@@ -2302,12 +2956,26 @@ function showToast(msg, isErr = false) {
 }
 
 // 初始化
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  // 1. 先從 IndexedDB 還原本機已同步的全條文
+  const savedLaws = await loadAllLawsFromIDB();
+  savedLaws.forEach(rec => {
+    if (LAWS_DATA[rec.key] && Array.isArray(rec.articles) && rec.articles.length > 0) {
+      LAWS_DATA[rec.key].articles = rec.articles;
+      LAWS_DATA[rec.key].updated = rec.updated;
+      LAWS_DATA[rec.key].partial = false;
+    }
+  });
+
+  renderLawCatalogSelect();
   renderLaws();
   renderFintech();
   updateEssayTimerDisp();
   renderEssayList();
   renderDashboard();
+
+  // 2. 背景嘗試自動讀取 GitHub 同目錄的 laws_full.json
+  tryFetchGithubLawsJson(false);
 });
 </script>
 </body>
